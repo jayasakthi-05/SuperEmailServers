@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Google Workspace custom-domain Gmail, Drive, Docs and Meet">
+  <defs>
+    <linearGradient id="bg-gw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06212d"/>
+      <stop offset="55%" stop-color="#0a3446"/>
+      <stop offset="100%" stop-color="#0e4c61"/>
+    </linearGradient>
+    <radialGradient id="glow-gw" cx="50%" cy="28%" r="58%">
+      <stop offset="0%" stop-color="#0A58CA" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0A58CA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bg-gw)"/>
+  <rect width="800" height="540" fill="url(#glow-gw)"/>
+  <!-- Main Workspace Hub -->
+  <rect x="76" y="68" width="648" height="330" rx="22" fill="#06265C" fill-opacity="0.9" stroke="#0A58CA" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="108" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">Google Workspace â€” Cloud Email &amp; Collaboration</text>
+  <rect x="530" y="88" width="164" height="28" rx="14" fill="#0A58CA" fill-opacity="0.22" stroke="#0A58CA"/>
+  <text x="612" y="106" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#7BB8FF">30 GB to 5 TB Pooled</text>
+  <!-- 4 Suite Tiles -->
+  <rect x="108" y="138" width="282" height="106" rx="16" fill="#041B46" stroke="#0A58CA" stroke-opacity="0.4"/>
+  <circle cx="144" cy="172" r="18" fill="#0A58CA" fill-opacity="0.24" stroke="#0A58CA"/>
+  <text x="144" y="177" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#7BB8FF">M</text>
+  <text x="174" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Custom-Domain Gmail</text>
+  <text x="174" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">team@yourcompany.com with smart search</text>
+
+  <rect x="410" y="138" width="282" height="106" rx="16" fill="#041B46" stroke="#7BB8FF" stroke-opacity="0.24"/>
+  <circle cx="446" cy="172" r="18" fill="#0A58CA" fill-opacity="0.24" stroke="#0A58CA"/>
+  <text x="446" y="177" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#7BB8FF">D</text>
+  <text x="476" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Drive &amp; Shared Drives</text>
+  <text x="476" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">Cloud file sync &amp; granular team sharing</text>
+
+  <rect x="108" y="262" width="282" height="106" rx="16" fill="#041B46" stroke="#7BB8FF" stroke-opacity="0.24"/>
+  <circle cx="144" cy="296" r="18" fill="#0A58CA" fill-opacity="0.24" stroke="#0A58CA"/>
+  <text x="144" y="301" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#7BB8FF">VC</text>
+  <text x="174" y="293" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Google Meet &amp; Chat</text>
+  <text x="174" y="315" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">HD video meetings &amp; team messaging channels</text>
+
+  <rect x="410" y="262" width="282" height="106" rx="16" fill="#041B46" stroke="#7BB8FF" stroke-opacity="0.24"/>
+  <circle cx="446" cy="296" r="18" fill="#0A58CA" fill-opacity="0.24" stroke="#0A58CA"/>
+  <text x="446" y="301" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#7BB8FF">DOC</text>
+  <text x="476" y="293" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Docs, Sheets &amp; Slides</text>
+  <text x="476" y="315" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">Real-time multi-user editing &amp; Admin Console</text>
+</svg>

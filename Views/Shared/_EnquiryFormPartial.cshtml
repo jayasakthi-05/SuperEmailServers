@@ -1,0 +1,364 @@
+@using System.Globalization
+@using System.Text.Json
+@using System.Text.RegularExpressions
+@model SuperEmailServers.Mvc.Models.EmailServiceEnquiryViewModel
+@functions {
+    private static decimal ParseMonthlyRate(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw) || raw.Contains("Custom", StringComparison.OrdinalIgnoreCase))
+            return 0m;
+        var m = Regex.Match(raw.Replace(",", ""), @"\d+(?:\.\d+)?");
+        return m.Success && decimal.TryParse(m.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out var val)
+            ? val
+            : 0m;
+    }
+
+    private static Microsoft.AspNetCore.Html.IHtmlContent FormatPriceHtml(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return Microsoft.AspNetCore.Html.HtmlString.Empty;
+        }
+        var m = Regex.Match(raw.Trim(), @"^([₹$])\s*([0-9][0-9,\.]*)(.*)$");
+        if (!m.Success)
+        {
+            return new Microsoft.AspNetCore.Html.HtmlString(System.Net.WebUtility.HtmlEncode(raw));
+        }
+        var sym = System.Net.WebUtility.HtmlEncode(m.Groups[1].Value);
+        var num = System.Net.WebUtility.HtmlEncode(m.Groups[2].Value);
+        var rest = System.Net.WebUtility.HtmlEncode(m.Groups[3].Value);
+        return new Microsoft.AspNetCore.Html.HtmlString($"<span class=\"ses-cur-sym\">{sym}</span><span class=\"ses-cur-num\">{num}</span>{rest}");
+    }
+}
+@{
+    var availableServices = Model.AvailableServices ?? Array.Empty<SuperEmailServers.Mvc.Models.EmailServiceOffering>();
+    var catalogPayload = availableServices.Select(s => new
+    {
+        slug = s.Slug,
+        name = s.Name,
+        annualMonths = s.AnnualBillingMonths > 0 ? s.AnnualBillingMonths : 10,
+        packages = (s.Packages ?? Array.Empty<SuperEmailServers.Mvc.Models.EmailPackagePlan>()).Select(p => new
+        {
+            slug = p.Slug,
+            name = p.Name,
+            priceDisplay = p.PriceDisplay,
+            usdPriceDisplay = p.UsdPriceDisplay ?? p.PriceDisplay,
+            billingPeriod = p.BillingPeriod,
+            planInclusionBadge = p.PlanInclusionBadge
+        })
+    });
+    var selectedServiceObj = availableServices.FirstOrDefault(s => string.Equals(s.Slug, Model.SelectedServiceSlug, StringComparison.OrdinalIgnoreCase))
+        ?? availableServices.FirstOrDefault();
+    var selectedServiceSlug = selectedServiceObj?.Slug ?? Model.SelectedServiceSlug ?? string.Empty;
+    var selectedServiceName = selectedServiceObj?.Name ?? Model.ResolvedServiceName;
+    var selectedPackages = selectedServiceObj?.Packages ?? Array.Empty<SuperEmailServers.Mvc.Models.EmailPackagePlan>();
+    var defaultPackageSlug = selectedPackages.FirstOrDefault()?.Slug ?? Model.SelectedPackageSlug ?? string.Empty;
+
+    var isEmbedded = !string.IsNullOrWhiteSpace(Model.ReturnUrl);
+    var useH2Heading = isEmbedded || (ViewData["UseH2ForForm"] as bool? == true);
+    var showSelectedPrefix = Model.HasPreselectedSolution;
+    var isHybridForm = string.Equals(selectedServiceSlug, "hybrid-email", StringComparison.OrdinalIgnoreCase);
+
+    // Hybrid Email primary (Google Workspace) + secondary options (only populated when rendering Hybrid form)
+    SuperEmailServers.Mvc.Models.EmailServiceOffering? gwService = null;
+    SuperEmailServers.Mvc.Models.EmailPackagePlan? gwBasePlan = null;
+    var secondaryServices = new List<SuperEmailServers.Mvc.Models.EmailServiceOffering>();
+    var activeSecondarySlug = Model.SecondaryServiceSlug ?? "business-email";
+    SuperEmailServers.Mvc.Models.EmailServiceOffering? activeSecondarySvc = null;
+    SuperEmailServers.Mvc.Models.EmailPackagePlan? activeSecPlan = null;
+    decimal initialGwYearlyInr = 0m;
+    decimal activeSecYearlyInr = 0m;
+    object? hybridCatalogPayload = null;
+
+    if (isHybridForm)
+    {
+        gwService = availableServices.FirstOrDefault(s => string.Equals(s.Slug, "google-workspace", StringComparison.OrdinalIgnoreCase));
+        gwBasePlan = gwService?.Packages?.FirstOrDefault();
+        var gwAnnualMonths = gwService?.AnnualBillingMonths > 0 ? gwService!.AnnualBillingMonths : 12;
+        var gwMonthlyInr = ParseMonthlyRate(gwBasePlan?.PriceDisplay);
+        var gwMonthlyUsd = ParseMonthlyRate(gwBasePlan?.UsdPriceDisplay);
+        var gwYearlyInrPerSeat = gwMonthlyInr * gwAnnualMonths;
+        var gwYearlyUsdPerSeat = gwMonthlyUsd * gwAnnualMonths;
+
+        var secondaryAllowedSlugs = new[] { "business-email", "titan-business-email", "enterprise-email", "microsoft-365", "zoho-mail" };
+        secondaryServices = availableServices
+            .Where(s => secondaryAllowedSlugs.Contains(s.Slug, StringComparer.OrdinalIgnoreCase))
+            .ToList();
+
+        activeSecondarySlug = secondaryServices.Any(s => string.Equals(s.Slug, Model.SecondaryServiceSlug, StringComparison.OrdinalIgnoreCase))
+            ? Model.SecondaryServiceSlug!
+            : (secondaryServices.FirstOrDefault()?.Slug ?? "business-email");
+
+        activeSecondarySvc = secondaryServices.FirstOrDefault(s => string.Equals(s.Slug, activeSecondarySlug, StringComparison.OrdinalIgnoreCase))
+            ?? secondaryServices.FirstOrDefault();
+        activeSecPlan = activeSecondarySvc?.Packages?
+            .OrderBy(p => { var r = ParseMonthlyRate(p.PriceDisplay); return r > 0 ? r : decimal.MaxValue; })
+            .FirstOrDefault();
+        var activeSecMonths = activeSecondarySvc?.AnnualBillingMonths > 0 ? activeSecondarySvc.AnnualBillingMonths : 10;
+        activeSecYearlyInr = ParseMonthlyRate(activeSecPlan?.PriceDisplay) * activeSecMonths * (Model.SecondaryMailboxes ?? 10);
+        initialGwYearlyInr = gwYearlyInrPerSeat * (Model.PrimaryMailboxes ?? 10);
+
+        hybridCatalogPayload = new
+        {
+            primary = new
+            {
+                slug = "google-workspace",
+                name = "Google Workspace",
+                planName = gwBasePlan?.Name ?? "Basic",
+                rateLabelInr = gwBasePlan?.PriceDisplay ?? "₹270 / user / mo",
+                rateLabelUsd = gwBasePlan?.UsdPriceDisplay ?? "$3.20 / user / mo",
+                yearlyInrPerSeat = gwYearlyInrPerSeat,
+                yearlyUsdPerSeat = gwYearlyUsdPerSeat
+            },
+            secondaryOptions = secondaryServices.Select(s =>
+            {
+                var basePlan = s.Packages?
+                    .OrderBy(p => { var r = ParseMonthlyRate(p.PriceDisplay); return r > 0 ? r : decimal.MaxValue; })
+                    .FirstOrDefault();
+                var months = s.AnnualBillingMonths > 0 ? s.AnnualBillingMonths : 10;
+                return new
+                {
+                    slug = s.Slug,
+                    name = s.Name,
+                    planName = basePlan?.Name ?? string.Empty,
+                    rateLabelInr = basePlan?.PriceDisplay ?? string.Empty,
+                    rateLabelUsd = basePlan?.UsdPriceDisplay ?? basePlan?.PriceDisplay ?? string.Empty,
+                    yearlyInrPerSeat = ParseMonthlyRate(basePlan?.PriceDisplay) * months,
+                    yearlyUsdPerSeat = ParseMonthlyRate(basePlan?.UsdPriceDisplay ?? basePlan?.PriceDisplay) * months
+                };
+            })
+        };
+    }
+}
+
+<div class="ses-form-card">
+    <div class="text-center mb-4">
+        <span class="ses-tag">@(isHybridForm ? "Hybrid Email Setup" : "Direct Setup")</span>
+        @if (useH2Heading)
+        {
+            <h2 class="h2 fw-bold mb-2">@(isHybridForm ? "Configure Your Hybrid Email Setup" : "Get started")</h2>
+        }
+        else
+        {
+            <h1 class="h2 fw-bold mb-2">@(isHybridForm ? "Configure Your Hybrid Email Setup" : "Get started")</h1>
+        }
+        <p class="text-secondary mb-0">
+            Tell us what you need and our team will set up your email environment and answer your questions. Fields marked <span class="text-danger">*</span> are required.
+        </p>
+    </div>
+
+    @if (Model.IsSubmittedSuccessfully)
+    {
+        <div class="alert alert-success rounded-4 p-4 mb-4" role="alert">
+            <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill fs-2 text-success flex-shrink-0"></i>
+                <div>
+                    <h3 class="h5 fw-bold mb-1">Enquiry Submitted Successfully</h3>
+                    <p class="mb-2">@Model.StatusMessage</p>
+                    @if (!string.IsNullOrEmpty(Model.ReferenceCode))
+                    {
+                        <div class="bg-white border rounded-3 px-3 py-2 d-inline-block">
+                            <small class="text-uppercase text-muted d-block" style="font-size:0.7rem;">Enquiry Reference</small>
+                            <span class="fw-bold font-monospace fs-5" style="color:var(--ses-navy);">@Model.ReferenceCode</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger rounded-4 mb-4" role="alert">
+            <strong>Please review the highlighted fields below.</strong>
+            <div asp-validation-summary="ModelOnly" class="small mt-1 mb-0"></div>
+        </div>
+    }
+
+    @if (!isHybridForm)
+    {
+        <div class="ses-selected-summary mb-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <small class="text-uppercase fw-bold d-block" style="color:var(--ses-cyan-dark);font-size:0.7rem;">@(showSelectedPrefix ? "Selected Email Service" : "Email Service")</small>
+                    <span id="summary-service-name" class="fw-bold fs-6" style="color:var(--ses-navy);">@Model.ResolvedServiceName</span>
+                </div>
+                <div class="col-md-4">
+                    <small class="text-uppercase fw-bold d-block" style="color:var(--ses-cyan-dark);font-size:0.7rem;">@(showSelectedPrefix ? "Selected Pricing Package" : "Pricing Package")</small>
+                    <span id="summary-package-name" class="fw-bold fs-6" style="color:var(--ses-navy);">@Model.ResolvedPackageName</span>
+                </div>
+                <div class="col-md-4">
+                    <small class="text-uppercase fw-bold d-block" style="color:var(--ses-cyan-dark);font-size:0.7rem;">@(showSelectedPrefix ? "Selected Package Price" : "Package Price")</small>
+                    <span id="summary-package-price" class="fw-bold fs-5 d-inline-block" style="color:var(--ses-navy);" data-inr="@Model.ResolvedPackagePrice" data-usd="@Model.ResolvedPackageUsdPrice">@FormatPriceHtml(Model.ResolvedPackagePrice)</span>
+                    <small id="summary-billing-period" class="d-block text-secondary">@Model.ResolvedBillingPeriod</small>
+                </div>
+            </div>
+            <div class="mt-2 pt-2 border-top small fw-semibold" style="border-color:rgba(21,87,214,0.25) !important;color:var(--ses-success-ink);">
+                <i class="bi bi-check-circle-fill me-1 ses-status-secure"></i>
+                <span id="summary-inclusion-note">@Model.ResolvedInclusionBadge</span>
+            </div>
+        </div>
+    }
+
+    <form asp-controller="EmailServiceEnquiry" asp-action="Index" method="post" id="sesEnquiryForm" novalidate>
+        @Html.AntiForgeryToken()
+        <input asp-for="ReturnUrl" type="hidden" />
+        <input asp-for="HasPreselectedSolution" type="hidden" />
+        <input asp-for="MailboxesRequired" type="hidden" />
+
+        @if (isHybridForm)
+        {
+            <input type="hidden" asp-for="SelectedServiceSlug" id="SelectedServiceSlug" value="hybrid-email" />
+            <input type="hidden" asp-for="SelectedPackageSlug" id="SelectedPackageSlug" value="@defaultPackageSlug" />
+
+            <h3 class="h6 text-uppercase fw-bold mb-3" style="color:var(--ses-cyan-dark);letter-spacing:0.06em;">1. Hybrid Email Configuration</h3>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Primary Email Account Service</label>
+                    <div class="form-control fw-semibold d-flex align-items-center bg-light" style="color:var(--ses-navy);">Google Workspace</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="PrimaryMailboxes" class="form-label fw-bold">Enter Number of Mailboxes <span class="text-danger">*</span></label>
+                    <input asp-for="PrimaryMailboxes" id="HybridPrimaryMailboxes" type="number" min="1" max="100000" class="form-control" placeholder="e.g. 10" required />
+                    <span asp-validation-for="PrimaryMailboxes" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="SecondaryServiceSlug" class="form-label fw-bold">Choice of your Second Email Service <span class="text-danger">*</span></label>
+                    <select asp-for="SecondaryServiceSlug" id="HybridSecondaryService" class="form-select" required>
+                        @foreach (var svc in secondaryServices)
+                        {
+                            <option value="@svc.Slug" selected="@(string.Equals(svc.Slug, activeSecondarySlug, StringComparison.OrdinalIgnoreCase))">@svc.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="SecondaryServiceSlug" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="SecondaryMailboxes" class="form-label fw-bold">Enter Number of Mailboxes <span class="text-danger">*</span></label>
+                    <input asp-for="SecondaryMailboxes" id="HybridSecondaryMailboxes" type="number" min="1" max="100000" class="form-control" placeholder="e.g. 10" required />
+                    <span asp-validation-for="SecondaryMailboxes" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border h-100" style="background:var(--ses-surface-2);border-color:var(--ses-border) !important;">
+                        <small class="text-uppercase fw-bold d-block mb-1" style="color:var(--ses-cyan-dark);font-size:0.7rem;letter-spacing:0.05em;">Google Workspace Yearly Price</small>
+                        <div id="hybrid-primary-yearly-price" class="fs-4 fw-bold" style="color:var(--ses-navy);">
+                            <span class="ses-cur-sym">₹</span><span class="ses-cur-num">@Math.Round(initialGwYearlyInr).ToString("N0", CultureInfo.InvariantCulture)</span> <span class="fs-6 fw-semibold text-secondary">/ year</span>
+                        </div>
+                        <small id="hybrid-primary-basis" class="d-block text-secondary mt-1">
+                            Based on Google Workspace
+                        </small>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border h-100" style="background:var(--ses-surface-2);border-color:var(--ses-border) !important;">
+                        <small id="hybrid-secondary-label" class="text-uppercase fw-bold d-block mb-1" style="color:var(--ses-cyan-dark);font-size:0.7rem;letter-spacing:0.05em;">@(activeSecondarySvc?.Name ?? "Second Email Service") Yearly Price</small>
+                        <div id="hybrid-secondary-yearly-price" class="fs-4 fw-bold" style="color:var(--ses-navy);">
+                            <span class="ses-cur-sym">₹</span><span class="ses-cur-num">@Math.Round(activeSecYearlyInr).ToString("N0", CultureInfo.InvariantCulture)</span> <span class="fs-6 fw-semibold text-secondary">/ year</span>
+                        </div>
+                        <small id="hybrid-secondary-basis" class="d-block text-secondary mt-1">
+                            @if (activeSecondarySvc is not null)
+                            {
+                                @($"Based on {activeSecondarySvc.Name}")
+                            }
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <script id="ses-hybrid-pricing-json" type="application/json">
+                @Html.Raw(JsonSerializer.Serialize(hybridCatalogPayload))
+            </script>
+        }
+        else
+        {
+            <h3 class="h6 text-uppercase fw-bold mb-3" style="color:var(--ses-cyan-dark);letter-spacing:0.06em;">1. @(showSelectedPrefix ? "Selected Solution" : "Solution")</h3>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label asp-for="SelectedServiceSlug" class="form-label fw-bold">@(showSelectedPrefix ? "Selected Email Service" : "Email Service") <span class="text-danger">*</span></label>
+                    @if (isEmbedded)
+                    {
+                        <div class="form-control fw-semibold d-flex align-items-center bg-light" style="color:var(--ses-navy);">@selectedServiceName</div>
+                        <input type="hidden" asp-for="SelectedServiceSlug" id="SelectedServiceSlug" value="@selectedServiceSlug" />
+                    }
+                    else
+                    {
+                        <select asp-for="SelectedServiceSlug" class="form-select" id="SelectedServiceSlug" required>
+                            @foreach (var svc in availableServices)
+                            {
+                                <option value="@svc.Slug">@svc.Name</option>
+                            }
+                        </select>
+                    }
+                    <span asp-validation-for="SelectedServiceSlug" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="SelectedPackageSlug" class="form-label fw-bold">@(showSelectedPrefix ? "Selected Pricing Package" : "Pricing Package")</label>
+                    <select asp-for="SelectedPackageSlug" class="form-select" id="SelectedPackageSlug">
+                        @foreach (var pkg in selectedPackages)
+                        {
+                            <option value="@pkg.Slug">@pkg.Name (@pkg.PriceDisplay)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="SelectedPackageSlug" class="text-danger small"></span>
+                </div>
+            </div>
+        }
+
+        <h3 class="h6 text-uppercase fw-bold mb-3" style="color:var(--ses-cyan-dark);letter-spacing:0.06em;">2. Business Contact Details</h3>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                <input asp-for="FullName" class="form-control" autocomplete="name" placeholder="e.g. Rajesh Kumar" required />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="BusinessEmail" class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                <input asp-for="BusinessEmail" type="email" class="form-control" autocomplete="email" placeholder="name@company.com" required />
+                <span asp-validation-for="BusinessEmail" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ContactNumber" class="form-label fw-bold">Phone Number <span class="text-danger">*</span></label>
+                <input asp-for="ContactNumber" type="tel" class="form-control" autocomplete="tel" placeholder="+91 74016 66633" required />
+                <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="CompanyName" class="form-label fw-bold">Company Name</label>
+                <input asp-for="CompanyName" class="form-control" autocomplete="organization" placeholder="Company or organization" />
+                <span asp-validation-for="CompanyName" class="text-danger small"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="AdditionalRequirements" class="form-label fw-bold">Message</label>
+                <textarea asp-for="AdditionalRequirements" class="form-control" rows="4" placeholder="Tell us about your project or technical requirements..."></textarea>
+                <span asp-validation-for="AdditionalRequirements" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="ConsentAccepted" class="form-check-input" type="checkbox" id="ConsentAccepted" />
+            <label class="form-check-label small" for="ConsentAccepted">
+                I would like to be contacted about my enquiry, and to receive offers and promotions from SuperEmailServers by email and WhatsApp.
+            </label>
+        </div>
+
+        <div class="d-grid d-md-flex justify-content-md-center">
+            <button type="submit" class="btn btn-ses-primary px-5 py-3">
+                Get started <i class="bi bi-arrow-right"></i>
+            </button>
+        </div>
+    </form>
+
+    <script id="ses-catalog-json" type="application/json">
+        @Html.Raw(JsonSerializer.Serialize(catalogPayload))
+    </script>
+</div>

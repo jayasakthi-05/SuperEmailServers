@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Enterprise Email multi-department collaboration and shared calendars">
+  <defs>
+    <linearGradient id="bg-ent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071f2b"/>
+      <stop offset="55%" stop-color="#0b3648"/>
+      <stop offset="100%" stop-color="#114b60"/>
+    </linearGradient>
+    <radialGradient id="glow-ent" cx="65%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#0A58CA" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0A58CA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bg-ent)"/>
+  <rect width="800" height="540" fill="url(#glow-ent)"/>
+  <!-- Enterprise Console Panel -->
+  <rect x="74" y="66" width="652" height="328" rx="22" fill="#092d3d" fill-opacity="0.92" stroke="#0A58CA" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="108" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">Enterprise Directory &amp; Shared Collaboration</text>
+  <rect x="560" y="88" width="136" height="28" rx="14" fill="#0A58CA" fill-opacity="0.22" stroke="#0A58CA"/>
+  <text x="628" y="106" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#7BB8FF">30 GB / 50 GB Tiers</text>
+  <!-- 3 Department Cards -->
+  <rect x="104" y="136" width="184" height="114" rx="16" fill="#06212c" stroke="#7BB8FF" stroke-opacity="0.24"/>
+  <circle cx="132" cy="166" r="14" fill="#0A58CA"/>
+  <text x="156" y="171" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Shared Calendars</text>
+  <text x="120" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">Team scheduling &amp;</text>
+  <text x="120" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">meeting room booking</text>
+
+  <rect x="308" y="136" width="184" height="114" rx="16" fill="#06212c" stroke="#7BB8FF" stroke-opacity="0.24"/>
+  <circle cx="336" cy="166" r="14" fill="#0A58CA"/>
+  <text x="360" y="171" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Global Contacts</text>
+  <text x="324" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">Organisation directory</text>
+  <text x="324" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">&amp; distribution groups</text>
+
+  <rect x="512" y="136" width="184" height="114" rx="16" fill="#06212c" stroke="#7BB8FF" stroke-opacity="0.24"/>
+  <circle cx="540" cy="166" r="14" fill="#0A58CA"/>
+  <text x="564" y="171" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Policy Controls</text>
+  <text x="528" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">SPF, DKIM, DMARC &amp;</text>
+  <text x="528" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfe6ef">forwarding governance</text>
+  <!-- Bottom Resource Bar -->
+  <rect x="104" y="272" width="592" height="96" rx="16" fill="#05204E" stroke="#0A58CA" stroke-opacity="0.3"/>
+  <text x="128" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7BB8FF">MULTI-DEPARTMENT ARCHITECTURE</text>
+  <text x="128" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Higher Mailbox Quotas Â· Role Aliases Â· IMAP/POP3/SMTP</text>
+  <text x="128" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#bfe6ef">Tailored for Finance, HR, Sales, Operations &amp; Regional Branches</text>
+</svg>

@@ -1,0 +1,806 @@
+@model SuperEmailServers.Mvc.Models.EmailServicePageViewModel
+@{
+    var isEmailServerRoot = string.Equals(Model.Service.Slug, "email-server", StringComparison.OrdinalIgnoreCase);
+    var isHybridEmail = string.Equals(Model.Service.Slug, "hybrid-email", StringComparison.OrdinalIgnoreCase);
+    var heroHeadline = Model.Service.OverviewHeading;
+    var heroSubheading = Model.Service.Tagline;
+    var heroDesc = Model.Service.OverviewBody;
+
+    var waMessage = Model.Service.Slug.ToLowerInvariant() switch
+    {
+        "hybrid-email" => "Hi SuperEmailServers team, I would like to enquire about Hybrid Email split-domain routing for my company domain.",
+        "business-email" => "Hi SuperEmailServers team, I would like to enquire about Business Email hosting for my company domain.",
+        "titan-business-email" => "Hi SuperEmailServers team, I would like to enquire about Titan Business Email plans and domain setup.",
+        "enterprise-email" => "Hi SuperEmailServers team, I would like to enquire about Enterprise Email hosting and multi-team mailbox plans.",
+        "google-workspace" => "Hi SuperEmailServers team, I would like to enquire about Google Workspace plans and custom-domain setup.",
+        "microsoft-365" => "Hi SuperEmailServers team, I would like to enquire about Microsoft 365 Exchange Online and business email plans.",
+        "zoho-mail" => "Hi SuperEmailServers team, I would like to enquire about Zoho Mail and Zoho Workplace plans.",
+        _ => "Hi SuperEmailServers team, I would like to enquire about Dedicated Corporate Email Server infrastructure for my business domain."
+    };
+    var waHref = $"https://wa.me/917401666633?text={Uri.EscapeDataString(waMessage)}";
+}
+
+<!-- 1. HERO SECTION (Reference Order #1: White, 2-Column Split + Page-Specific Hero Visual & Bottom Stepper) -->
+<section class="ses-hero" id="overview">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                @if (!isEmailServerRoot)
+                {
+                    <nav aria-label="breadcrumb" class="mb-2">
+                        <ol class="breadcrumb small mb-0">
+                            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Email Server</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">@Model.Service.Name</li>
+                        </ol>
+                    </nav>
+                }
+
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <img src="@Model.Service.LogoImagePath" alt="@Model.Service.Name logo" class="ses-svc-logo-hero" />
+                    <span class="ses-tag mb-0">
+                        <i class="bi @Model.Service.IconClass"></i> @(isEmailServerRoot ? "Dedicated Corporate Email Servers" : Model.Service.Name)
+                    </span>
+                </div>
+                <h1 class="ses-hero-title">@heroHeadline</h1>
+                <p class="ses-hero-desc">@heroDesc</p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    @if (isHybridEmail)
+                    {
+                        <a class="btn btn-ses-primary" href="#contact-enquiry">
+                            Configure Hybrid Email <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-ses-primary" href="#plans">
+                            View @(isEmailServerRoot ? "Email Server" : Model.Service.Name) Plans <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+                </div>
+
+                <div class="ses-hero-trust">
+                    <span><i class="bi bi-check-circle-fill me-1"></i> Custom domain email</span>
+                    <span><i class="bi bi-check-circle-fill me-1"></i> Webmail &amp; client access</span>
+                    <span><i class="bi bi-check-circle-fill me-1"></i> SPF, DKIM &amp; DMARC guidance</span>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="ses-hero-media-card">
+                    <img src="@Model.Service.HeroImagePath" asp-append-version="true" alt="@Model.Service.Name business email infrastructure" class="ses-hero-media-img" />
+                    <div class="ses-hero-top-pill">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <img src="@Model.Service.LogoImagePath" alt="@Model.Service.Name logo" class="ses-svc-logo-pill" />
+                            <span>@Model.Service.Name</span>
+                        </span>
+                        <span class="ses-pill-stat"><i class="bi bi-shield-check me-1"></i> Domain Authenticated</span>
+                    </div>
+                    <div class="ses-hero-bottom-stepper">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge text-uppercase" style="background:var(--ses-cyan);font-size:0.65rem;">Onboarding Flow</span>
+                            <small class="text-light opacity-75">3 Simple Steps</small>
+                        </div>
+                        <div class="ses-stepper-grid">
+                            <a href="@(isHybridEmail ? "#benefits" : "#plans")" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">1</span>
+                                <div class="fw-bold">@(isHybridEmail ? "Pick Platforms" : "Choose Plan")</div>
+                                <div class="opacity-75">@(isHybridEmail ? "Workspace + 2nd service" : "Select storage & seats")</div>
+                            </a>
+                            <a href="#features" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">2</span>
+                                <div class="fw-bold">Verify Domain</div>
+                                <div class="opacity-75">Publish MX &amp; DNS auth</div>
+                            </a>
+                            <a href="#management" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">3</span>
+                                <div class="fw-bold">Start Mailing</div>
+                                <div class="opacity-75">Webmail &amp; apps ready</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. ABOUT & KEY BENEFITS SECTION (Reference Order #2: White Strip, Centered Header + 3x2 Benefit Grid) -->
+<section class="ses-strip ses-strip-white pt-4" id="benefits">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Key Benefits</span>
+            <h2 class="ses-section-title">@(isEmailServerRoot ? Model.Service.OverviewHeading : $"Why Choose {Model.Service.Name}?")</h2>
+            <p class="ses-section-subtitle">@Model.Service.ShortDescription</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var b in Model.Service.Benefits)
+            {
+                <div class="col-lg-4 col-md-6 d-flex">
+                    <article class="ses-card w-100">
+                        <div class="ses-icon-box"><i class="bi @b.IconClass"></i></div>
+                        <h3 class="h5 fw-bold mb-2">@b.Title</h3>
+                        <p class="small text-secondary mb-0">@b.Description</p>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@if (!isHybridEmail)
+{
+<!-- 3. PLANS & PRICING SECTION (Reference Order #3: Light Cyan Strip + 3 Pricing Cards + Reference Custom Quote Banner) -->
+<section class="ses-strip ses-strip-cyan" id="plans">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">@Model.Service.Name Plans &amp; Pricing</span>
+            <h2 class="ses-section-title">Clear Pricing Built for Business Communication</h2>
+            <p class="ses-section-subtitle">@Model.Service.InclusionNote Switch between ₹ INR and $ USD in the top bar.</p>
+        </div>
+
+        <partial name="_PricingCardsPartial" model="Model.Service" />
+
+        <!-- Custom Quote Banner matching http://localhost:5182/ .custom-quote-banner -->
+        <div class="ses-custom-quote-banner">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge px-3 py-1 mb-2" style="background:var(--ses-cyan);color:var(--ses-text-on-dark);">Custom Email Setup</span>
+                    <h3 class="fw-bold mb-2 text-white">Need more mailboxes or custom architecture? Custom quote for larger setups.</h3>
+                    <p class="mb-0" style="color:#E6F0FC;">
+                        We configure multi-domain @Model.Service.Name deployments, high-capacity executive mailboxes, shared routing rules and custom DNS governance tailored to your organisation.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="#calculator" class="btn btn-ses-primary">
+                        <i class="bi bi-calculator"></i> Calculate Custom Price
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. INTERACTIVE EMAIL PRICE CALCULATOR (Reference Order #4: White Strip + Dark Navy Calculator Card) -->
+<section class="ses-strip ses-strip-white" id="calculator">
+    <div class="container">
+        <partial name="_CalculatorPartial" model="Model.Service.Slug" />
+    </div>
+</section>
+}
+
+<!-- 5. EMAIL MANAGEMENT & EMAIL MIGRATION TABS (Right after Calculator: Light Strip + 2-Pill Tabs matching localhost:5182) -->
+<section class="ses-strip ses-strip-light" id="management">
+    <div class="container">
+        <div class="text-center mb-5">
+            <ul class="nav ses-pill-tabs" id="serviceManagementTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="mgmt-admin-tab" data-bs-toggle="pill" data-bs-target="#mgmt-admin-pane" type="button" role="tab" aria-controls="mgmt-admin-pane" aria-selected="true">
+                        <i class="bi bi-gear-fill me-2"></i> Email Management
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="mgmt-migration-tab" data-bs-toggle="pill" data-bs-target="#mgmt-migration-pane" type="button" role="tab" aria-controls="mgmt-migration-pane" aria-selected="false">
+                        <i class="bi bi-arrow-left-right me-2"></i> Email Migration
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+            <!-- Tab 1: Email Management (matching Server Management tab in localhost:5182) -->
+            <div class="tab-pane fade show active" id="mgmt-admin-pane" role="tabpanel" aria-labelledby="mgmt-admin-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Management Level</span>
+                    <h2 class="ses-section-title">Choose Your Level of Management</h2>
+                    <p class="ses-section-subtitle">Manage mailboxes directly with your internal team or add ongoing Email Management support.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="ses-card d-flex flex-column" style="border-width:2px;border-color:var(--ses-border-strong);background:linear-gradient(160deg,var(--ses-surface-2) 0%,var(--ses-surface) 100%);">
+                            <div>
+                                <span class="ses-tag mb-3"><i class="bi bi-sliders me-1"></i> Self-Managed</span>
+                                <h3 class="h3 fw-bold mb-2">Direct Domain &amp; Mailbox Control</h3>
+                                <p class="text-secondary mb-3">Ideal for teams with internal IT staff who prefer managing users, aliases and policies directly in the provider admin console.</p>
+                            </div>
+                            <ul class="ses-plan-features">
+                                <li><i class="bi bi-check2-circle"></i><span>Full access to provider administration console</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Create, update and remove employee mailboxes anytime</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Published MX, SPF, DKIM &amp; DMARC setup documentation</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Scale seats and storage tiers as team needs grow</span></li>
+                            </ul>
+                            <a class="btn btn-ses-primary w-100 mt-auto" href="@(isHybridEmail ? "#contact-enquiry" : "#plans")">@(isHybridEmail ? "Configure Hybrid Setup" : "Choose a Plan")</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="ses-card d-flex flex-column" style="border-width:2px;border-color:var(--ses-cyan);background:linear-gradient(160deg,var(--ses-bg-alt) 0%,var(--ses-surface) 100%);">
+                            <div>
+                                <span class="ses-tag mb-3"><i class="bi bi-shield-check me-1"></i> Fully Managed</span>
+                                <h3 class="h3 fw-bold mb-2">Ongoing Email Management Support</h3>
+                                <p class="text-secondary mb-3">Ideal for organisations that want structured assistance with employee account setup, access updates and configuration tasks.</p>
+                            </div>
+                            <ul class="ses-plan-features">
+                                <li><i class="bi bi-check2-circle"></i><span>New employee mailbox setup and onboarding requests</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Authorized access removal and role updates</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Alias, forwarding and distribution group changes</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Desktop &amp; mobile mail client configuration support</span></li>
+                            </ul>
+                            <a class="btn btn-ses-primary w-100 mt-auto" href="/email-management">
+                                Explore Email Management Services <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Email Migration (matching Server Migration tab in localhost:5182) -->
+            <div class="tab-pane fade" id="mgmt-migration-pane" role="tabpanel" aria-labelledby="mgmt-migration-tab">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="ses-tag">Planned Migration Help</span>
+                        <h2 class="ses-section-title">Support Email Migration</h2>
+                        <p class="text-secondary mb-4">
+                            Moving from another email provider? Reach us by phone or enquiry form and our team can help plan your migration, prepare @Model.Service.Name mailboxes, transfer compatible mail data, and coordinate domain DNS changes with less disruption.
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <div class="ses-card p-3">
+                                    <div class="ses-icon-box mb-2" style="width:38px;height:38px;font-size:1rem;"><i class="bi bi-telephone-inbound"></i></div>
+                                    <div class="fw-bold small mb-1" style="color:var(--ses-navy);">Direct Phone Support</div>
+                                    <a href="tel:+917401666633" class="fw-bold small text-decoration-none" style="color:var(--ses-cyan-dark);">+91 7401 6666 33</a>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="ses-card p-3">
+                                    <div class="ses-icon-box mb-2" style="width:38px;height:38px;font-size:1rem;"><i class="bi bi-envelope-check"></i></div>
+                                    <div class="fw-bold small mb-1" style="color:var(--ses-navy);">Enquiry &amp; Support Desk</div>
+                                    <a asp-controller="EmailServiceEnquiry" asp-action="Index" asp-route-service="@Model.Service.Slug" asp-fragment="contact-form" class="small fw-semibold text-decoration-none" style="color:var(--ses-cyan-dark);">Submit Enquiry Form <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-4 border" style="background:var(--ses-cyan-bg);border-color:rgba(21,87,214,0.3) !important;">
+                            <div class="fw-bold mb-1" style="color:var(--ses-cyan-dark);"><i class="bi bi-box-arrow-in-right me-1"></i> Need a complete business email migration?</div>
+                            <p class="small text-secondary mb-3">
+                                We help transfer supported mailboxes, folders, contacts and calendars with careful scope review and coordinated DNS changeover.
+                            </p>
+                            <a class="btn btn-ses-primary" href="/email-migration">
+                                View Migration Services &amp; Request Move <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="ses-card p-4 p-md-5">
+                            <h3 class="h5 fw-bold mb-4">How Our Migration Process Works</h3>
+                            <div class="ses-step-row">
+                                <span class="ses-step-badge">1</span>
+                                <div>
+                                    <div class="fw-bold">Assessment &amp; Plan</div>
+                                    <small class="text-secondary">Share your current provider, mailbox count and schedule. We confirm compatibility and agree the scope before starting.</small>
+                                </div>
+                            </div>
+                            <div class="ses-step-row">
+                                <span class="ses-step-badge">2</span>
+                                <div>
+                                    <div class="fw-bold">Prepare Destination</div>
+                                    <small class="text-secondary">We help set up destination accounts on @Model.Service.Name and prepare mailboxes without disrupting your live email.</small>
+                                </div>
+                            </div>
+                            <div class="ses-step-row">
+                                <span class="ses-step-badge">3</span>
+                                <div>
+                                    <div class="fw-bold">Copy &amp; Verify Data</div>
+                                    <small class="text-secondary">Supported email messages, folders, contacts and calendars are transferred and checked against your agreed scope.</small>
+                                </div>
+                            </div>
+                            <div class="ses-step-row">
+                                <span class="ses-step-badge">4</span>
+                                <div>
+                                    <div class="fw-bold">Switch DNS &amp; Support</div>
+                                    <small class="text-secondary">We coordinate MX, SPF, DKIM and DMARC updates cleanly and assist users after changeover.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. SECURITY & RELIABILITY, WHAT IS INCLUDED & WHO IS THIS FOR (Reference 3-Pill Tabs matching localhost:5182) -->
+<section class="ses-strip ses-strip-white" id="features">
+    <div class="container">
+        <div class="text-center mb-5">
+            <ul class="nav ses-pill-tabs" id="serviceFeatureTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="svc-security-tab" data-bs-toggle="pill" data-bs-target="#svc-security-pane" type="button" role="tab" aria-controls="svc-security-pane" aria-selected="true">
+                        <i class="bi bi-shield-check me-2"></i> Security &amp; Reliability
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="svc-features-tab" data-bs-toggle="pill" data-bs-target="#svc-features-pane" type="button" role="tab" aria-controls="svc-features-pane" aria-selected="false">
+                        <i class="bi bi-grid-fill me-2"></i> What Is Included
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="svc-audience-tab" data-bs-toggle="pill" data-bs-target="#svc-audience-pane" type="button" role="tab" aria-controls="svc-audience-pane" aria-selected="false">
+                        <i class="bi bi-people-fill me-2"></i> Who Is This For?
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+            <!-- Tab 1: Security & Reliability (2-Col Split + 2x2 Architecture Card matching Screenshot 3) -->
+            <div class="tab-pane fade show active" id="svc-security-pane" role="tabpanel" aria-labelledby="svc-security-tab">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="ses-tag">Security &amp; Reliability</span>
+                        <h2 class="ses-section-title">Security &amp; Reliability</h2>
+                        <p class="text-secondary mb-4">
+                            @(isEmailServerRoot
+                                ? "Security capabilities vary by selected plan and configuration. SuperEmailServers helps you configure dedicated IP authentication, encrypted transport and mailbox recovery cleanly."
+                                : $"Security capabilities on {Model.Service.Name} vary by edition. SuperEmailServers helps configure domain authentication, threat protection and administrative controls cleanly.")
+                        </p>
+
+                        @{
+                            var leftSecurityRows = Model.Service.SecurityHighlights.Take(3).ToList();
+                        }
+                        @for (var i = 0; i < leftSecurityRows.Count; i++)
+                        {
+                            var sec = leftSecurityRows[i];
+                            <div class="d-flex gap-3 @(i < leftSecurityRows.Count - 1 ? "mb-3" : "")">
+                                <div class="ses-icon-box flex-shrink-0 mb-0"><i class="bi @sec.IconClass"></i></div>
+                                <div>
+                                    <h3 class="h6 fw-bold mb-1">@sec.Title</h3>
+                                    <p class="small text-secondary mb-0">@sec.Description</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="ses-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom" style="border-color:var(--ses-border) !important;">
+                                <div>
+                                    <small class="text-uppercase fw-bold" style="color:var(--ses-cyan-dark);letter-spacing:0.06em;">Security Architecture</small>
+                                    <h3 class="h4 fw-bold mb-0">@Model.Service.Name Security at a Glance</h3>
+                                </div>
+                                <i class="bi bi-shield-lock-fill fs-2" style="color:var(--ses-cyan);"></i>
+                            </div>
+                            <div class="row g-3">
+                                @foreach (var spec in Model.Service.TechSpecs.Take(6))
+                                {
+                                    <div class="col-12 col-sm-6">
+                                        <div class="ses-stat-tile">
+                                            <div class="fw-bold fs-6 mb-1" style="color:var(--ses-navy);">@spec.Title</div>
+                                            <small class="text-secondary d-block">@spec.Description</small>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: What Is Included -->
+            <div class="tab-pane fade" id="svc-features-pane" role="tabpanel" aria-labelledby="svc-features-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Capabilities In Detail</span>
+                    <h2 class="ses-section-title">What Is Included With Every @Model.Service.Name Plan</h2>
+                    <p class="ses-section-subtitle">Core capabilities available across @Model.Service.Name packages (exact features depend on your confirmed tier).</p>
+                </div>
+
+                <div class="row g-3">
+                    @foreach (var feat in Model.Service.KeyFeatures.Take(12))
+                    {
+                        <div class="col-lg-6 d-flex">
+                            <div class="ses-card p-3 w-100 d-flex align-items-center gap-3">
+                                <div class="ses-icon-box mb-0 flex-shrink-0" style="width:42px;height:42px;font-size:1.1rem;">
+                                    <i class="bi bi-check2-circle"></i>
+                                </div>
+                                <div class="fw-semibold" style="color:var(--ses-navy);">@feat</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Tab 3: Who Is This For? -->
+            <div class="tab-pane fade" id="svc-audience-pane" role="tabpanel" aria-labelledby="svc-audience-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Ideal Use Cases</span>
+                    <h2 class="ses-section-title">Who Is @Model.Service.Name Built For?</h2>
+                    <p class="ses-section-subtitle">@Model.Service.BestSuitedFor</p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    @foreach (var aud in Model.Service.Audiences)
+                    {
+                        <div class="col-lg-4 col-md-6 d-flex">
+                            <article class="ses-card w-100">
+                                <div class="ses-icon-box"><i class="bi @aud.IconClass"></i></div>
+                                <h3 class="h5 fw-bold mb-2">@aud.Title</h3>
+                                <p class="small text-secondary mb-0">@aud.Description</p>
+                            </article>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. COMPARISON & ALL EMAIL PLATFORMS TABS (Reference Order #7: Light Strip + 2-Pill Switcher, ZERO Prices) -->
+<section class="ses-strip ses-strip-light" id="compare">
+    <div class="container">
+        <div class="text-center mb-4">
+            <ul class="nav ses-pill-tabs" id="serviceCompareTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="cmp-packages-tab" data-bs-toggle="pill" data-bs-target="#cmp-packages-pane" type="button" role="tab" aria-controls="cmp-packages-pane" aria-selected="true">
+                        @Model.Service.Name Editions
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="cmp-platforms-tab" data-bs-toggle="pill" data-bs-target="#cmp-platforms-pane" type="button" role="tab" aria-controls="cmp-platforms-pane" aria-selected="false">
+                        @(isEmailServerRoot ? "Server Specs & Backups" : "All Email Services")
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="cmp-packages-pane" role="tabpanel" aria-labelledby="cmp-packages-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Feature Comparison</span>
+                    <h2 class="ses-section-title">Compare @Model.Service.Name Capabilities</h2>
+                    <p class="ses-section-subtitle">Side-by-side overview of focus, mailbox scale, storage allocation and security controls.</p>
+                </div>
+
+                <div class="ses-table-wrap table-responsive">
+                    <table class="table ses-table">
+                        <thead>
+                            <tr>
+                                <th>Specification</th>
+                                @foreach (var pkg in Model.Service.Packages)
+                                {
+                                    <th>@pkg.Name</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Focus</th>
+                                @foreach (var pkg in Model.Service.Packages)
+                                {
+                                    <td>@pkg.Tagline</td>
+                                }
+                            </tr>
+                            <tr>
+                                <th scope="row">Mailbox Scale</th>
+                                @foreach (var pkg in Model.Service.Packages)
+                                {
+                                    <td>@pkg.MailboxQuantity</td>
+                                }
+                            </tr>
+                            <tr>
+                                <th scope="row">Storage Allocation</th>
+                                @foreach (var pkg in Model.Service.Packages)
+                                {
+                                    <td>@pkg.StorageCapacity</td>
+                                }
+                            </tr>
+                            <tr>
+                                <th scope="row">Security &amp; Controls</th>
+                                @foreach (var pkg in Model.Service.Packages)
+                                {
+                                    <td>@pkg.SecuritySummary</td>
+                                }
+                            </tr>
+                            <tr>
+                                <th scope="row">Domain Support</th>
+                                @foreach (var pkg in Model.Service.Packages)
+                                {
+                                    <td>@pkg.SupportedDomains</td>
+                                }
+                            </tr>
+                            <tr>
+                                <th scope="row">Action</th>
+                                @foreach (var pkg in Model.Service.Packages)
+                                {
+                                    <td>
+                                        @if (isHybridEmail)
+                                        {
+                                            <a class="btn btn-sm @(pkg.IsHighlighted ? "btn-ses-primary" : "btn-ses-outline")"
+                                               href="#contact-enquiry">
+                                                Configure Hybrid
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-sm @(pkg.IsHighlighted ? "btn-ses-primary" : "btn-ses-outline")"
+                                               asp-controller="EmailServiceEnquiry" asp-action="Index"
+                                               asp-route-service="@Model.Service.Slug" asp-route-package="@pkg.Slug" asp-fragment="contact-form">
+                                                Choose Edition
+                                            </a>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="cmp-platforms-pane" role="tabpanel" aria-labelledby="cmp-platforms-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">@(isEmailServerRoot ? "Server Infrastructure Comparison" : "Platform Options")</span>
+                    <h2 class="ses-section-title">@(isEmailServerRoot ? "Compare Email Server Hardware, IPs & Backups" : "Compare All Seven Email Services")</h2>
+                    <p class="ses-section-subtitle">@(isEmailServerRoot ? "Side-by-side infrastructure comparison across Small Biz, SME and Corporate Email Server deployments." : "Side-by-side overview across hybrid split-domain routing, standalone mailboxes, enterprise hosting and cloud collaboration suites.")</p>
+                </div>
+
+                @if (isEmailServerRoot)
+                {
+                    var specRows = new (string Label, string[] Values)[]
+                    {
+                        ("Compute & Memory", new[] { "4 vCPU · 8 GB RAM", "8 vCPU · 32 GB RAM", "16+ vCPU · 64 GB RAM" }),
+                        ("NVMe RAID Redundancy", new[] { "1 TB NVMe RAID-1", "2 TB NVMe RAID-10", "5 TB NVMe RAID-10" }),
+                        ("Dedicated IPv4 & rDNS", new[] { "1 Dedicated IPv4 (verified rDNS, if provided)", "2 Dedicated IPv4s (verified rDNS, if provided)", "4 Dedicated IPv4s (verified rDNS, if provided)" }),
+                        ("Mail Protocols & Clients", new[] { "Webmail, IMAP, POP3 & SMTP", "Webmail, IMAP, POP3, SMTP + Shared Calendars", "Webmail, IMAP, POP3, SMTP + Team Queues" }),
+                        ("DNS Auth & Access Control", new[] { "SPF, DKIM, DMARC + 2048-bit RSA DKIM", "Enhanced Threat Filtering + 2FA Enforcement", "Custom Policy Rules, Quarantine & 2FA" }),
+                        ("Backups & Snapshot Retention", new[] { "Daily Automated Local + Off-Site Snapshots", "Automated Daily Encrypted Off-Site Backups", "Real-Time Replication + 90-Day Archive" }),
+                        ("Routing & Availability", new[] { "Private Dedicated Mail Server Node", "Centralised Multi-Domain Admin Console", "HA Failover Routing & Outbound Relay Pool" }),
+                        ("Onboarding & Support", new[] { "Standard Server Onboarding & DNS Setup", "Priority Business-Hours Engineering & IP Warm-Up", "Dedicated Senior Mail Specialist & Priority SLA" })
+                    };
+                    <div class="ses-table-wrap table-responsive">
+                        <table class="table ses-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Server Specification</th>
+                                    @foreach (var pkg in Model.Service.Packages)
+                                    {
+                                        <th>@pkg.Name</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var row in specRows)
+                                {
+                                    <tr>
+                                        <th scope="row">@row.Label</th>
+                                        @for (var i = 0; i < Model.Service.Packages.Count; i++)
+                                        {
+                                            var cell = i < row.Values.Length ? row.Values[i] : "—";
+                                            <td>@cell</td>
+                                        }
+                                    </tr>
+                                }
+                                <tr>
+                                    <th scope="row">Action</th>
+                                    @foreach (var pkg in Model.Service.Packages)
+                                    {
+                                        <td>
+                                            <a class="btn btn-sm @(pkg.IsHighlighted ? "btn-ses-primary" : "btn-ses-outline")"
+                                               asp-controller="EmailServiceEnquiry" asp-action="Index"
+                                               asp-route-service="@Model.Service.Slug" asp-route-package="@pkg.Slug" asp-fragment="contact-form">
+                                                Choose Edition
+                                            </a>
+                                        </td>
+                                    }
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else if (Model.AllServices != null)
+                {
+                    <div class="ses-table-wrap table-responsive">
+                        <table class="table ses-table ses-compare-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ses-svc-cell">Email Service</th>
+                                    <th>Primary Focus</th>
+                                    <th>Storage Options</th>
+                                    <th>Best Suited For</th>
+                                    <th>Key Capabilities</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var svc in Model.AllServices)
+                                {
+                                    var isCurrent = string.Equals(svc.Slug, Model.Service.Slug, StringComparison.OrdinalIgnoreCase);
+                                    var storageRange = svc.Slug.ToLowerInvariant() switch
+                                    {
+                                        "hybrid-email" => "5 GB – 50 GB + Cloud Suite Mix",
+                                        "business-email" => "5 GB – 15 GB per mailbox",
+                                        "titan-business-email" => "5 GB – 50 GB per account",
+                                        "enterprise-email" => "30 GB – 50 GB+ per mailbox",
+                                        "google-workspace" => "30 GB – 5 TB+ pooled cloud storage",
+                                        "microsoft-365" => "10 GB – 50 GB email storage",
+                                        "zoho-mail" => "5 GB – 100 GB + retention / WorkDrive",
+                                        _ => "Custom quota options"
+                                    };
+                                    var keyCapability = svc.Slug.ToLowerInvariant() switch
+                                    {
+                                        "hybrid-email" => "Split-domain MX routing, dual DKIM & zero-bounce co-existence",
+                                        "business-email" => "Clean webmail, IMAP/POP/SMTP, aliases & malware protection",
+                                        "titan-business-email" => "Read receipts, templates, send later, 2FA & custom DKIM",
+                                        "enterprise-email" => "Multi-domain console, shared calendars & archival options",
+                                        "google-workspace" => "Gemini AI, Drive, Docs, Meet (100–1,000), Vault & S/MIME",
+                                        "microsoft-365" => "Up to 400 aliases, Teams & Microsoft 365 Online web apps",
+                                        "zoho-mail" => "Trident desktop app, Zia AI, eProtect retention & WorkDrive",
+                                        _ => "Guided DNS, SPF, DKIM & DMARC setup"
+                                    };
+                                    <tr class="@(isCurrent ? "table-info" : "")">
+                                        <th scope="row" class="ses-svc-cell">
+                                            <div class="d-flex align-items-center gap-3 flex-nowrap">
+                                                <img src="@svc.LogoImagePath" alt="@svc.Name logo" class="ses-svc-logo-table" />
+                                                <div>
+                                                    <span class="ses-svc-name d-block">@svc.Name</span>
+                                                    @if (isCurrent)
+                                                    {
+                                                        <span class="badge bg-info text-white mt-1">Current Page</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </th>
+                                        <td>@svc.Tagline</td>
+                                        <td>@storageRange</td>
+                                        <td>@svc.BestSuitedFor</td>
+                                        <td>@keyCapability</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. TABBED FAQ SECTION (White Strip + Search + Category Pill Tabs + Accordion) -->
+<section class="ses-strip ses-strip-white" id="faq">
+    <div class="container">
+        <partial name="_FaqTabsPartial" model="Model.FaqSection" />
+    </div>
+</section>
+
+<!-- 9. FINAL CTA BANNER (Light Outer Padding + Gradient Banner -> Get in Touch & WhatsApp Us) -->
+<section class="ses-strip ses-strip-light" id="cta">
+    <div class="container">
+        <div class="ses-cta-banner">
+            <h2 class="mb-3">Ready to Set Up @Model.Service.Name on Your Domain?</h2>
+            <p class="mb-4 mx-auto text-white text-opacity-90" style="max-width:660px;">
+                Share your domain name, mailbox quantity and storage needs so our email team can recommend the right setup and prepare a clear onboarding plan.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a class="btn ses-cta-btn-write" href="@(Model.EnquiryForm != null ? "#contact-enquiry" : $"/EmailServiceEnquiry?service={Model.Service.Slug}#contact-form")">
+                    <i class="bi bi-envelope-fill" style="color:var(--ses-cyan-dark);"></i> Get in Touch
+                </a>
+                <a class="btn ses-cta-btn-wa" href="@waHref" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp" style="color:#25D366;"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model.EnquiryForm != null)
+{
+    <!-- 10. DIRECT ENQUIRY FORM BEFORE FOOTER -->
+    <section class="ses-strip ses-strip-white" id="contact-enquiry">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <partial name="_EnquiryFormPartial" model="Model.EnquiryForm" />
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@if (isEmailServerRoot)
+{
+    var intlClients = new (string Name, string Img, string SizeClass)[]
+    {
+        ("Vestas", "/Images/clients/intl/01-vestas.png", "ses-logo-wide"),
+        ("Star Tower and Parts", "/Images/clients/intl/02-star-tower.webp", "ses-logo-wide"),
+        ("Microsoft", "/Images/clients/intl/03-microsoft.png", "ses-logo-wide"),
+        ("Red Hat", "/Images/clients/intl/04-redhat.png", "ses-logo-wide"),
+        ("SUSE", "/Images/clients/intl/05-suse.png", "ses-logo-square"),
+        ("ESAB", "/Images/clients/intl/06-esab.jpg", "ses-logo-square ses-logo-rounded"),
+        ("Valeo", "/Images/clients/intl/07-valeo.png", ""),
+        ("NVT Phybridge", "/Images/clients/intl/08-nvt-phybridge.png", "ses-logo-wide"),
+        ("V SVM", "/Images/clients/intl/09-v-svm.png", "ses-logo-wide"),
+        ("Western Union", "/Images/clients/intl/10-western-union.png", "ses-logo-wide"),
+        ("Uzbekistan Airways", "/Images/clients/intl/11-uzbekistan-airways.png", "ses-logo-wide"),
+        ("Irish Web Solutions", "/Images/clients/intl/12-irish-web.png", "ses-logo-wide"),
+        ("VTN VCASH", "/Images/clients/intl/13-vtn-vcash.png", ""),
+        ("TPH The Printing House", "/Images/clients/intl/14-tph.jpg", "ses-logo-square ses-logo-rounded"),
+        ("Clean Cayman", "/Images/clients/intl/15-clean-cayman.png", "ses-logo-square")
+    };
+
+    var indianClients = new (string Name, string Img, string SizeClass)[]
+    {
+        ("TVS Motor", "/Images/clients/india/01-tvs.png", "ses-logo-wide"),
+        ("Mercedes-Benz", "/Images/clients/india/02-mercedes-benz.png", "ses-logo-square ses-logo-rounded"),
+        ("Hyundai", "/Images/clients/india/03-hyundai.png", "ses-logo-wide"),
+        ("Vestas India", "/Images/clients/india/04-vestas-india.png", ""),
+        ("Hindustan Motors", "/Images/clients/india/05-hindustan-motors.png", "ses-logo-square"),
+        ("Zoho", "/Images/clients/india/06-zoho.png", ""),
+        ("Indian Coast Guard", "/Images/clients/india/07-indian-coast-guard.webp", "ses-logo-square"),
+        ("Congress", "/Images/clients/india/08-congress.webp", "ses-logo-square"),
+        ("Chennai Super Kings", "/Images/clients/india/09-csk.webp", "ses-logo-square"),
+        ("ExNoRa International", "/Images/clients/india/10-exnora.png", "ses-logo-wide"),
+        ("Witco", "/Images/clients/india/11-witco.png", "ses-logo-wide"),
+        ("Tata Communications", "/Images/clients/india/12-tata-comm.png", "ses-logo-wide"),
+        ("Sunbeam Schools", "/Images/clients/india/13-sunbeam.png", "ses-logo-square"),
+        ("Chettinad Group of Companies", "/Images/clients/india/14-chettinad.png", ""),
+        ("Government of Tamil Nadu", "/Images/clients/india/15-govt-tn.png", "ses-logo-square"),
+        ("TNPCB", "/Images/clients/india/16-tnpcb.png", ""),
+        ("Anjappar", "/Images/clients/india/17-anjappar.png", "ses-logo-square"),
+        ("SDB", "/Images/clients/india/18-sdb-web.png", "ses-logo-square")
+    };
+
+    <!-- 11. CLIENT LOGOS MARQUEE ABOVE FOOTER (EMAIL SERVER PAGE ONLY) -->
+    <section class="ses-strip ses-strip-light" id="clients">
+        <div class="container">
+            <div class="ses-section-header mb-4">
+                <span class="ses-tag">Our Clientele</span>
+                <h2 class="ses-section-title">International &amp; Indian Clients</h2>
+                <p class="ses-section-subtitle">Organisations across global and Indian markets relying on our business solutions.</p>
+            </div>
+
+            <div class="ses-clients-group">
+                <div class="text-center">
+                    <span class="ses-clients-group-label"><i class="bi bi-globe2"></i> International Clients</span>
+                </div>
+                <div class="ses-marquee-viewport">
+                    <div class="ses-marquee-track">
+                        @foreach (var c in intlClients)
+                        {
+                            <div class="ses-client-logo-card" title="@c.Name">
+                                <img src="@c.Img" alt="@c.Name logo" class="@c.SizeClass" loading="lazy" />
+                            </div>
+                        }
+                        @foreach (var c in intlClients)
+                        {
+                            <div class="ses-client-logo-card" aria-hidden="true">
+                                <img src="@c.Img" alt="" class="@c.SizeClass" loading="lazy" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="ses-clients-group">
+                <div class="text-center">
+                    <span class="ses-clients-group-label"><i class="bi bi-geo-alt-fill"></i> Indian Clients</span>
+                </div>
+                <div class="ses-marquee-viewport">
+                    <div class="ses-marquee-track ses-marquee-reverse">
+                        @foreach (var c in indianClients)
+                        {
+                            <div class="ses-client-logo-card" title="@c.Name">
+                                <img src="@c.Img" alt="@c.Name logo" class="@c.SizeClass" loading="lazy" />
+                            </div>
+                        }
+                        @foreach (var c in indianClients)
+                        {
+                            <div class="ses-client-logo-card" aria-hidden="true">
+                                <img src="@c.Img" alt="" class="@c.SizeClass" loading="lazy" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}

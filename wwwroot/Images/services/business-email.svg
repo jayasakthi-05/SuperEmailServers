@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Business Email custom domain mailbox dashboard">
+  <defs>
+    <linearGradient id="bg-be" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041B46"/>
+      <stop offset="55%" stop-color="#0a3244"/>
+      <stop offset="100%" stop-color="#0f475c"/>
+    </linearGradient>
+    <radialGradient id="glow-be" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#0A58CA" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0A58CA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card-be" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bg-be)"/>
+  <rect width="800" height="540" fill="url(#glow-be)"/>
+  <g stroke="#7BB8FF" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="540"/><line x1="320" y1="0" x2="320" y2="540"/>
+    <line x1="480" y1="0" x2="480" y2="540"/><line x1="640" y1="0" x2="640" y2="540"/>
+  </g>
+  <!-- Main Webmail Window -->
+  <rect x="74" y="68" width="652" height="334" rx="22" fill="url(#card-be)" stroke="#7BB8FF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="74" y="68" width="652" height="46" rx="22" fill="#072836" fill-opacity="0.85"/>
+  <circle cx="106" cy="91" r="6" fill="#0A58CA"/>
+  <circle cx="126" cy="91" r="6" fill="#7BB8FF" fill-opacity="0.55"/>
+  <circle cx="146" cy="91" r="6" fill="#7BB8FF" fill-opacity="0.3"/>
+  <rect x="230" y="79" width="340" height="24" rx="12" fill="#0e4154" stroke="#0A58CA" stroke-opacity="0.4"/>
+  <text x="400" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#a8f1f8">mail.yourcompany.com â€” Business Webmail</text>
+  <!-- Left Sidebar -->
+  <rect x="96" y="132" width="164" height="248" rx="14" fill="#06222e" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="112" y="150" width="132" height="34" rx="17" fill="#0A58CA"/>
+  <text x="178" y="171" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">sales@company.com</text>
+  <rect x="112" y="202" width="108" height="10" rx="5" fill="#7BB8FF" fill-opacity="0.65"/>
+  <rect x="112" y="226" width="88" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="112" y="250" width="118" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="112" y="274" width="96" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="112" y="318" width="132" height="44" rx="10" fill="#0e4356" stroke="#0A58CA" stroke-opacity="0.45"/>
+  <text x="178" y="337" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#7BB8FF">SPF Â· DKIM Â· DMARC</text>
+  <text x="178" y="353" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#d4f6fa">Verified Domain</text>
+  <!-- Right Inbox List -->
+  <rect x="278" y="132" width="424" height="72" rx="14" fill="#082d3d" fill-opacity="0.9" stroke="#0A58CA" stroke-opacity="0.45"/>
+  <circle cx="312" cy="168" r="18" fill="#0A58CA" fill-opacity="0.22" stroke="#0A58CA"/>
+  <path d="M303 163h18v11h-18z M303 163l9 7 9-7" fill="none" stroke="#7BB8FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Custom-Domain Business Email</text>
+  <text x="344" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#b7dde6">Webmail, IMAP, POP3 &amp; SMTP ready on your domain</text>
+  <rect x="278" y="218" width="424" height="68" rx="14" fill="#06222e" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="302" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7BB8FF">Role-Based Aliases &amp; Team Accounts</text>
+  <text x="302" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbe8ef">info@, support@, accounts@ &amp; employee mailboxes</text>
+  <rect x="278" y="300" width="204" height="80" rx="14" fill="#06222e" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="298" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7BB8FF">MAILBOX STORAGE</text>
+  <text x="298" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">5 â€“ 25 GB</text>
+  <rect x="498" y="300" width="204" height="80" rx="14" fill="#06222e" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="518" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7BB8FF">CLIENT ACCESS</text>
+  <text x="518" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#ffffff">Desktop &amp; Mobile</text>
+</svg>

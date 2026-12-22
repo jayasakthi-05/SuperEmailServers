@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Hybrid Email split-domain routing architecture">
+  <defs>
+    <linearGradient id="bg-hy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051c27"/>
+      <stop offset="55%" stop-color="#0a3244"/>
+      <stop offset="100%" stop-color="#0f4c60"/>
+    </linearGradient>
+    <radialGradient id="glow-hy" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#0A58CA" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0A58CA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bg-hy)"/>
+  <rect width="800" height="540" fill="url(#glow-hy)"/>
+  <!-- Top Domain Router Pill -->
+  <rect x="210" y="62" width="380" height="72" rx="20" fill="#072836" stroke="#0A58CA" stroke-width="2"/>
+  <text x="400" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#7BB8FF">UNIFIED COMPANY DOMAIN</text>
+  <text x="400" y="116" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#ffffff">@yourcompany.com Split-Domain Routing</text>
+
+  <!-- Routing Connectors -->
+  <path d="M320 134v38H220v24" fill="none" stroke="#0A58CA" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M480 134v38H580v24" fill="none" stroke="#7BB8FF" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <!-- Left Node: Standard Business Mailboxes -->
+  <rect x="66" y="196" width="310" height="198" rx="20" fill="#082d3d" stroke="#0A58CA" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="90" y="220" width="166" height="28" rx="14" fill="#0A58CA"/>
+  <text x="173" y="239" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#041B46">Standard Team Mailboxes</text>
+  <text x="90" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">support@, ops@, branch@</text>
+  <text x="90" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbe8ef">Cost-effective IMAP / Webmail seats</text>
+  <text x="90" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbe8ef">for field, store &amp; warehouse staff</text>
+  <rect x="90" y="338" width="262" height="36" rx="10" fill="#06212d" stroke="#7BB8FF" stroke-opacity="0.25"/>
+  <text x="221" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7BB8FF">Shared MX / SPF / DKIM Alignment</text>
+
+  <!-- Right Node: Cloud Suite Seats -->
+  <rect x="424" y="196" width="310" height="198" rx="20" fill="#082d3d" stroke="#7BB8FF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="448" y="220" width="188" height="28" rx="14" fill="#0e4c61" stroke="#7BB8FF"/>
+  <text x="542" y="239" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#ffffff">Workspace / M365 Power Users</text>
+  <text x="448" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">ceo@, finance@, sales@</text>
+  <text x="448" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbe8ef">Drive, Docs, Teams, OneDrive &amp; Vault</text>
+  <text x="448" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbe8ef">only for teams needing full apps</text>
+  <rect x="448" y="338" width="262" height="36" rx="10" fill="#06212d" stroke="#7BB8FF" stroke-opacity="0.25"/>
+  <text x="579" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7BB8FF">Seamless Cross-Platform Delivery</text>
+</svg>

@@ -1,0 +1,5 @@
+@model SuperEmailServers.Mvc.Models.EmailServicePageViewModel
+@{
+    ViewData["Title"] = $"{Model.Service.Name} | SuperEmailServers";
+}
+<partial name="_ServicePageTemplate" model="Model" />

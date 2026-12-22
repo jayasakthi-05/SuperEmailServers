@@ -1,0 +1,6 @@
+@model SuperEmailServers.Mvc.Models.EmailServicePageViewModel
+@{
+    ViewData["Title"] = "Business Email Hosting | SuperEmailServers.com";
+    ViewData["Description"] = Model.Service.ShortDescription;
+}
+<partial name="_ServicePageTemplate" model="Model" />

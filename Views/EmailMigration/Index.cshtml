@@ -1,0 +1,803 @@
+@model SuperEmailServers.Mvc.Models.EmailMigrationViewModel
+@{
+    ViewData["Title"] = "Business Email Migration Services | SuperEmailServers.com";
+    ViewData["Description"] = "Move your business email to a new provider with a planned, carefully managed migration. Transfer compatible emails, folders, contacts and calendars with less disruption.";
+}
+
+<!-- 1. HERO SECTION (Reference ServerMigration Pattern + User Content) -->
+<section class="ses-hero" id="migration-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="ses-tag">
+                    <i class="bi bi-arrow-left-right"></i> Business Email Migration
+                </span>
+                <h1 class="ses-hero-title">Move Your Business Email. Leave the Hassle Behind.</h1>
+                <p class="ses-hero-desc">
+                    Move your business email to a new provider with a planned, carefully managed migration. SuperEmailServers helps you transfer compatible email data, configure your new email service, and make the transition with less disruption to your team.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-ses-primary" href="#migration-form">
+                        Request a Migration Quote <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="ses-hero-trust">
+                    <span><i class="bi bi-check-circle-fill me-1"></i> Migration planning based on your requirements</span>
+                    <span><i class="bi bi-check-circle-fill me-1"></i> Support for compatible email platforms</span>
+                    <span><i class="bi bi-check-circle-fill me-1"></i> Email setup and configuration assistance</span>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="ses-hero-media-card">
+                    <img src="~/images/email-migration-hero.jpg" alt="Business email migration between enterprise servers" class="ses-hero-media-img" />
+                    <div class="ses-hero-top-pill">
+                        <span><i class="bi bi-arrow-repeat text-info me-1"></i> Planned Email Transition</span>
+                        <span class="ses-pill-stat">Scope-First Assessment</span>
+                    </div>
+                    <div class="ses-hero-bottom-stepper">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge text-uppercase" style="background:var(--ses-cyan);font-size:0.65rem;">Migration Journey</span>
+                            <small class="text-light opacity-75">Clear Handover</small>
+                        </div>
+                        <div class="ses-stepper-grid">
+                            <a href="#what-we-migrate" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">1</span>
+                                <div class="fw-bold">Assessment</div>
+                                <div class="opacity-75">Confirm scope</div>
+                            </a>
+                            <a href="#migration-process" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">2</span>
+                                <div class="fw-bold">Data Move</div>
+                                <div class="opacity-75">Transfer mailboxes</div>
+                            </a>
+                            <a href="#migration-form" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">3</span>
+                                <div class="fw-bold">Verification</div>
+                                <div class="opacity-75">DNS &amp; support</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. WHY CHOOSE PROFESSIONAL EMAIL MIGRATION? (White Strip) -->
+<section class="ses-strip ses-strip-white pt-4" id="why-migration">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <span class="ses-tag">Why Professional Migration</span>
+                <h2 class="ses-section-title">Change Your Email Provider Without the Guesswork</h2>
+                <p class="text-secondary mb-3">
+                    Moving business email involves more than creating new accounts. Mailboxes, messages, folders, domain settings, and user access may all need attention.
+                </p>
+                <p class="text-secondary mb-4">
+                    Our team helps you plan the move, prepare your new email environment, and coordinate the migration steps with you. We'll review your current provider and requirements before confirming the migration scope and approach.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-ses-primary" href="#migration-form">
+                        Request a Migration Quote <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a class="btn btn-ses-outline" href="#migration-process">
+                        See How Migration Works
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <article class="ses-card">
+                            <div class="ses-icon-box"><i class="bi bi-clipboard-check"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Migration Planning</h3>
+                            <p class="small text-secondary mb-0">We review your current email setup, users, and migration requirements before work begins.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6">
+                        <article class="ses-card">
+                            <div class="ses-icon-box"><i class="bi bi-database-check"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Data Handling</h3>
+                            <p class="small text-secondary mb-0">We plan the transfer of supported email data and confirm what can be migrated from your existing platform.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6">
+                        <article class="ses-card">
+                            <div class="ses-icon-box"><i class="bi bi-calendar-check"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Coordinated Transition</h3>
+                            <p class="small text-secondary mb-0">We work with you to plan the changeover and reduce avoidable disruption to everyday email use.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6">
+                        <article class="ses-card">
+                            <div class="ses-icon-box"><i class="bi bi-check2-all"></i></div>
+                            <h3 class="h5 fw-bold mb-2">Post-Migration Checks</h3>
+                            <p class="small text-secondary mb-0">We help check the migrated email environment and address issues identified within the agreed scope.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. WHAT WE CAN MIGRATE (Light Strip + 6 Cards) -->
+<section class="ses-strip ses-strip-light" id="what-we-migrate">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">What We Can Migrate</span>
+            <h2 class="ses-section-title">Move the Email Data Your Business Relies On</h2>
+            <p class="ses-section-subtitle">
+                The items that can be migrated depend on your current email provider, destination service, and account configuration. We'll confirm compatibility and scope before starting.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-envelope-paper"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Mailboxes and Email Messages</h3>
+                    <p class="small text-secondary mb-0">Transfer supported mailbox content, including existing messages and folders.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-folder2-open"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Email Folders</h3>
+                    <p class="small text-secondary mb-0">Bring across supported folder structures to help users find their messages in the new environment.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-person-lines-fill"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Contacts</h3>
+                    <p class="small text-secondary mb-0">Migrate supported contact data where the source and destination platforms allow it.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-calendar3"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Calendars</h3>
+                    <p class="small text-secondary mb-0">Transfer calendar data when supported by the email platforms and migration method.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-people"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Email Accounts and Users</h3>
+                    <p class="small text-secondary mb-0">Help prepare the destination accounts and map existing users to the appropriate mailboxes.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-globe"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Domain and Email Settings</h3>
+                    <p class="small text-secondary mb-0">Review relevant domain and email configuration requirements, including DNS records, as part of the transition.</p>
+                </article>
+            </div>
+        </div>
+
+        <div class="mt-4 p-3 rounded-4 bg-white border" style="border-color:var(--ses-border) !important;">
+            <p class="small text-secondary mb-0">
+                <strong style="color:var(--ses-navy);">Note:</strong> Not every provider supports every data type or migration method. The final migration scope will be confirmed after reviewing your current setup.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 4. EMAIL MIGRATION TYPES WE HANDLE (White Strip matching ServerMigration.cshtml #4) -->
+<section class="ses-strip ses-strip-white" id="migration-types">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Supported Platforms</span>
+            <h2 class="ses-section-title">Email Migration Types We Handle</h2>
+            <p class="ses-section-subtitle">
+                Support for different email platforms and business needs. The available approach depends on the source and destination platforms.
+            </p>
+        </div>
+
+        <div class="ses-table-wrap table-responsive mb-3">
+            <table class="table ses-table">
+                <thead>
+                    <tr>
+                        <th>Migration Type</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Provider-to-Provider Migration</th><td>Move supported email data from one email hosting provider to another.</td></tr>
+                    <tr><th scope="row">cPanel Email Migration</th><td>Migrate compatible mailboxes from cPanel-based email hosting to a supported destination.</td></tr>
+                    <tr><th scope="row">Google Workspace Migration</th><td>Assess migration of supported Gmail and related business email data to a new service.</td></tr>
+                    <tr><th scope="row">Microsoft 365 Migration</th><td>Assess migration of supported Exchange Online or Microsoft 365 mailbox data.</td></tr>
+                    <tr><th scope="row">Titan Business Email Migration</th><td>Move supported mailbox data from Titan Business Email to a compatible destination.</td></tr>
+                    <tr><th scope="row">GoDaddy Email Migration</th><td>Assess migration from supported GoDaddy email services based on the account type and destination.</td></tr>
+                    <tr><th scope="row">Business Email Consolidation</th><td>Bring supported mailboxes from multiple providers into one selected email environment.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-3 rounded-4 bg-light border" style="border-color:var(--ses-border) !important;">
+            <p class="small text-secondary mb-0">
+                <strong style="color:var(--ses-navy);">Important:</strong> Platform features and migration options vary. We'll confirm what can be transferred after reviewing your source and destination services.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. HOW OUR EMAIL MIGRATION PROCESS WORKS (Light Strip matching ServerMigration.cshtml #5) -->
+<section class="ses-strip ses-strip-light" id="migration-process">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Step-by-Step Process</span>
+            <h2 class="ses-section-title">How Our Email Migration Process Works</h2>
+            <p class="ses-section-subtitle">
+                A clear process from planning to handover to help your business move to its new email service.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @{
+                var processSteps = new (int Num, string Title, string Desc)[]
+                {
+                    (1, "Email Assessment", "We review your current email provider, mailbox count, domain setup, and migration requirements."),
+                    (2, "Migration Planning", "We agree on the migration scope, destination service, schedule, and actions required from your team."),
+                    (3, "Destination Setup", "We help prepare the new email accounts and relevant settings for the migration."),
+                    (4, "Email Data Migration", "We transfer the agreed, supported email data using the migration method selected for your setup."),
+                    (5, "Verification and Changeover", "We check the migration results with you and coordinate the required email routing or DNS changes."),
+                    (6, "Post-Migration Support", "We help address migration-related issues identified during the agreed support period and provide handover guidance.")
+                };
+            }
+            @foreach (var step in processSteps)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <article class="ses-card">
+                        <span class="ses-step-badge mb-3">@step.Num</span>
+                        <h3 class="h5 fw-bold mb-2">@step.Title</h3>
+                        <p class="small text-secondary mb-0">@step.Desc</p>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 6. OUR EMAIL MIGRATION COMMITMENTS (White Strip matching ServerMigration.cshtml #6) -->
+<section class="ses-strip ses-strip-white" id="migration-commitments">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Our Commitments</span>
+            <h2 class="ses-section-title">A Planned Transition With Clear Communication</h2>
+            <p class="ses-section-subtitle">
+                Every migration is different. We'll explain the agreed scope, responsibilities, and expected steps before work begins.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-file-earmark-check"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Scope Confirmed Before Migration</h3>
+                    <p class="small text-secondary mb-0">We review your requirements and confirm the items included in the migration plan.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-gear-wide-connected"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Careful Migration Preparation</h3>
+                    <p class="small text-secondary mb-0">We identify the setup and access requirements needed to prepare for the transfer.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-clock-history"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Coordinated Changeover</h3>
+                    <p class="small text-secondary mb-0">We plan the transition with your team and explain any actions or timing that may affect email use.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-patch-check"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Verification After Transfer</h3>
+                    <p class="small text-secondary mb-0">We help check the migrated data and destination setup against the agreed scope.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-chat-square-text"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Clear Communication</h3>
+                    <p class="small text-secondary mb-0">We keep you informed about required actions, progress, and any issues that need attention.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-headset"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Support After Migration</h3>
+                    <p class="small text-secondary mb-0">We provide assistance for migration-related questions within the agreed support scope.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. SCOPED MIGRATION & WHAT WE NEED FROM YOU (Light Strip + Reference 3-Tab Interface + Commitment Card matching ServerMigration.cshtml #7) -->
+<section class="ses-strip ses-strip-light" id="migration-pricing">
+    <div class="container">
+        <div class="ses-section-header text-center mb-4">
+            <span class="ses-tag">Quote-Based Migration</span>
+            <h2 class="ses-section-title">Your Migration, Quoted to Your Exact Scope</h2>
+            <p class="ses-section-subtitle">
+                Every business email move is different. Tell us what you are migrating in a short form and our team will review your setup and confirm the exact scope before work begins.
+            </p>
+        </div>
+
+        <!-- Unified 3-Tab Interface matching localhost:5182/server-migration -->
+        <div class="ses-card p-3 p-md-4 mb-4 bg-white">
+            <div class="d-flex justify-content-center mb-4">
+                <ul class="nav ses-pill-tabs" id="migrationQuoteTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab-btn-calc" data-bs-toggle="pill"
+                                data-bs-target="#tab-pane-calc" type="button" role="tab" aria-controls="tab-pane-calc" aria-selected="true">
+                            <i class="bi bi-calculator me-2"></i>How Your Quote Is Calculated
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-btn-scopes" data-bs-toggle="pill"
+                                data-bs-target="#tab-pane-scopes" type="button" role="tab" aria-controls="tab-pane-scopes" aria-selected="false">
+                            <i class="bi bi-columns-gap me-2"></i>Typical Migration Scopes
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-btn-prep" data-bs-toggle="pill"
+                                data-bs-target="#tab-pane-prep" type="button" role="tab" aria-controls="tab-pane-prep" aria-selected="false">
+                            <i class="bi bi-clipboard-check me-2"></i>What We Need From You
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="migrationQuoteTabsContent">
+                <!-- Tab 1: How Your Quote Is Calculated -->
+                <div class="tab-pane fade show active" id="tab-pane-calc" role="tabpanel" aria-labelledby="tab-btn-calc">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <span class="badge px-3 py-2 rounded-pill" style="background:var(--ses-cyan-bg);color:var(--ses-cyan-dark);">TRANSPARENT FACTORS</span>
+                        <h3 class="fw-bold mb-0">How Your Quote Is Calculated</h3>
+                    </div>
+                    <p class="text-secondary mb-4">
+                        Migration scope depends on what needs to move and how your email platforms connect. These are the factors we review:
+                    </p>
+                    <div class="ses-table-wrap table-responsive">
+                        <table class="table ses-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width:28%;">What we look at</th>
+                                    <th style="width:36%;">What it means for your move</th>
+                                    <th style="width:36%;">How it affects your scope</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-envelope-at me-2" style="color:var(--ses-cyan-dark);"></i>Current email provider</th>
+                                    <td>GoDaddy, cPanel/IMAP, Titan, Zoho, Google Workspace, Microsoft 365, or other mail hosts</td>
+                                    <td>Helps identify compatible migration methods and connection access requirements</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-box-arrow-in-right me-2" style="color:var(--ses-cyan-dark);"></i>Destination email service</th>
+                                    <td>Where your custom-domain mailboxes, contacts, and calendars are moving</td>
+                                    <td>Determines destination account setup, DNS changes, and supported import tools</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-people me-2" style="color:var(--ses-cyan-dark);"></i>Number of email accounts</th>
+                                    <td>Individual employee mailboxes, role addresses, aliases, and shared mailboxes</td>
+                                    <td>More mailboxes require additional account mapping, transfer coordination, and verification</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-hdd-stack me-2" style="color:var(--ses-cyan-dark);"></i>Approximate email data size</th>
+                                    <td>Total accumulated mailbox storage across users and folders</td>
+                                    <td>Larger historical mail archives take longer to copy, sync, and verify before cutover</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-folder2-open me-2" style="color:var(--ses-cyan-dark);"></i>Data types to migrate</th>
+                                    <td>Messages, nested folders, contacts, calendars, or attachments</td>
+                                    <td>Confirms which supported data types can move between source and destination platforms</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-clock-history me-2" style="color:var(--ses-cyan-dark);"></i>Preferred migration schedule</th>
+                                    <td>Standard hours or a planned evening/weekend changeover window</td>
+                                    <td>Helps coordinate the DNS cutover and reduce avoidable disruption for your team</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Typical Migration Scopes -->
+                <div class="tab-pane fade" id="tab-pane-scopes" role="tabpanel" aria-labelledby="tab-btn-scopes">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <span class="badge px-3 py-2 rounded-pill" style="background:var(--ses-cyan-bg);color:var(--ses-cyan-dark);">SCOPE EXAMPLES</span>
+                        <h3 class="fw-bold mb-0">Typical Migration Scopes <span class="fs-6 fw-normal text-muted">(Informational — not priced plans)</span></h3>
+                    </div>
+                    <p class="text-secondary mb-4">
+                        These examples help teams understand how migrations are structured. The confirmed scope is always based on your submitted details.
+                    </p>
+                    <div class="ses-table-wrap table-responsive">
+                        <table class="table ses-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width:22%;">Scope Aspect</th>
+                                    <th style="width:26%;">Small Business Move</th>
+                                    <th style="width:26%;">Growing Organisation</th>
+                                    <th style="width:26%;">Multi-Domain / Complex Move</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Typical case</th>
+                                    <td>Single domain with a small group of mailboxes</td>
+                                    <td>Multiple departments moving to a unified suite</td>
+                                    <td>Multiple domains, consolidations, or mixed mail sources</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Mailboxes &amp; folders</th>
+                                    <td>Supported employee mailboxes &amp; folder structures</td>
+                                    <td>Full user mapping, role aliases &amp; folders</td>
+                                    <td>Staged user batches with structured verification</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Contacts &amp; calendars</th>
+                                    <td>Transferred where supported by source &amp; destination</td>
+                                    <td>Coordinated mailbox, contact &amp; calendar checks</td>
+                                    <td>Platform-specific assessment prior to start</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">DNS &amp; changeover</th>
+                                    <td>Guided MX, SPF, DKIM &amp; DMARC updates</td>
+                                    <td>Planned low-impact DNS changeover window</td>
+                                    <td>Coordinated multi-domain cutover with your DNS admin</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Post-migration checks</th>
+                                    <td>Basic send/receive &amp; folder verification</td>
+                                    <td>Agreed mailbox verification &amp; device setup guidance</td>
+                                    <td>Extended scope verification &amp; team handover</td>
+                                </tr>
+                                <tr class="table-light">
+                                    <th scope="row">Scope confirmation</th>
+                                    <td class="fw-bold" style="color:var(--ses-cyan-dark);">Assessed by scope</td>
+                                    <td class="fw-bold" style="color:var(--ses-cyan-dark);">Assessed by scope</td>
+                                    <td class="fw-bold" style="color:var(--ses-cyan-dark);">Tailored to requirements</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 3: What We Need From You -->
+                <div class="tab-pane fade" id="tab-pane-prep" role="tabpanel" aria-labelledby="tab-btn-prep">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <span class="badge px-3 py-2 rounded-pill" style="background:var(--ses-cyan-bg);color:var(--ses-cyan-dark);">PREPARATION</span>
+                        <h3 class="fw-bold mb-0">What We Need From You to Plan Your Migration</h3>
+                    </div>
+                    <p class="text-secondary mb-4">
+                        Having these five details ready helps us review compatibility and prepare a clear migration scope quickly:
+                    </p>
+                    <div class="ses-table-wrap table-responsive">
+                        <table class="table ses-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width:28%;">What we need</th>
+                                    <th style="width:36%;">Details</th>
+                                    <th style="width:36%;">Why we ask</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-key-fill me-2" style="color:var(--ses-cyan-dark);"></i>Access to current email platform</th>
+                                    <td>Authorised migration/admin access arranged securely when confirming scope — never via public forms</td>
+                                    <td>To inspect mailbox setup, folder structure, and storage compatibility before moving</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-list-check me-2" style="color:var(--ses-cyan-dark);"></i>List of mailboxes, aliases &amp; domains</th>
+                                    <td>Which business email accounts, role addresses (sales@@, info@@), and domains must be included</td>
+                                    <td>To map destination users accurately and avoid leaving any mailbox behind</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-globe2 me-2" style="color:var(--ses-cyan-dark);"></i>Domain registrar or DNS access</th>
+                                    <td>Access to update MX, SPF, DKIM, and DMARC records, or your DNS administrator's contact</td>
+                                    <td>To switch incoming and outgoing mail routing cleanly at changeover</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-diagram-3 me-2" style="color:var(--ses-cyan-dark);"></i>Forwarding, groups &amp; special rules</th>
+                                    <td>Details of existing distribution lists, email forwarders, catch-all rules, or shared calendars</td>
+                                    <td>To recreate supported routing and team sharing arrangements in the new platform</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><i class="bi bi-calendar-event me-2" style="color:var(--ses-cyan-dark);"></i>Preferred date and time window</th>
+                                    <td>A quiet changeover window such as late evening or a weekend</td>
+                                    <td>To schedule coordination and reduce disruption to everyday business communication</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Included With Every Migration & Quick Callout Card matching ServerMigration.cshtml #7 -->
+        <div class="ses-card p-3 p-md-4 bg-white">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <span class="badge bg-success-subtle text-success fw-bold px-3 py-2 rounded-pill">OUR COMMITMENT</span>
+                        <h3 class="fw-bold mb-0">Support Through the Migration Journey</h3>
+                    </div>
+                    <p class="text-secondary mb-4">Your confirmed migration scope may include:</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Review of your current email environment and requirements</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Migration planning and agreed transition schedule</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Preparation of supported destination mailboxes</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Transfer of agreed, compatible email data</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Assistance with relevant email configuration and DNS steps</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5 mt-1 flex-shrink-0"></i>
+                                <span class="text-secondary small">Post-migration checks and handover guidance within agreed scope</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="p-4 bg-light rounded-4 border">
+                        <h4 class="h5 fw-bold mb-2">Ready to Move?</h4>
+                        <p class="text-secondary small mb-3">Share your source platform, destination service, and mailbox count to confirm your migration scope.</p>
+                        <a href="#migration-form" class="btn btn-ses-primary w-100 justify-content-center py-3 rounded-pill">
+                            <i class="bi bi-send-fill me-1"></i> Request Your Migration Quote
+                        </a>
+                        <div class="mt-2 text-muted small">
+                            <i class="bi bi-telephone-fill me-1"></i> Or call: +91 7401 6666 33
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. EMAIL MIGRATION FAQs (White Strip + Reference Pill Tabs) -->
+<section class="ses-strip ses-strip-white" id="migration-faq">
+    <div class="container">
+        <partial name="_FaqTabsPartial" model="Model.FaqSection" />
+    </div>
+</section>
+
+<!-- 9. REQUEST EMAIL MIGRATION FORM (Light Strip + Real Validated MVC Form) -->
+<section class="ses-strip ses-strip-light" id="migration-form">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="ses-form-card">
+                    <div class="text-center mb-4">
+                        <span class="ses-tag">Migration Assessment</span>
+                        <h2 class="h2 fw-bold mb-2">Request Email Migration</h2>
+                        <p class="text-secondary mb-0">
+                            Share your email migration requirements. Our team will review your setup and contact you about the next steps.
+                        </p>
+                    </div>
+
+                    @if (Model.IsSubmittedSuccessfully)
+                    {
+                        <div class="alert alert-success rounded-4 p-4 mb-4" role="alert">
+                            <div class="d-flex align-items-start gap-3">
+                                <i class="bi bi-check-circle-fill fs-2 text-success flex-shrink-0"></i>
+                                <div>
+                                    <h3 class="h5 fw-bold mb-1">Migration Request Received</h3>
+                                    <p class="mb-2">@Model.StatusMessage</p>
+                                    @if (!string.IsNullOrEmpty(Model.ReferenceCode))
+                                    {
+                                        <div class="bg-white border rounded-3 px-3 py-2 d-inline-block">
+                                            <small class="text-uppercase text-muted d-block" style="font-size:0.7rem;">Migration Reference</small>
+                                            <span class="fw-bold font-monospace fs-5" style="color:var(--ses-navy);">@Model.ReferenceCode</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger rounded-4 mb-4" role="alert">
+                            <strong>Please review the highlighted fields below.</strong>
+                            <div asp-validation-summary="ModelOnly" class="small mt-1 mb-0"></div>
+                        </div>
+                    }
+
+                    <form asp-controller="EmailMigration" asp-action="Index" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="FullName" class="form-label fw-bold">Full name <span class="text-danger">*</span></label>
+                                <input asp-for="FullName" class="form-control" autocomplete="name" placeholder="e.g. Ananya Roy" required />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="BusinessEmail" class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                                <input asp-for="BusinessEmail" type="email" class="form-control" autocomplete="email" placeholder="name@company.com" required />
+                                <span asp-validation-for="BusinessEmail" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ContactNumber" class="form-label fw-bold">Phone <span class="text-danger">*</span></label>
+                                <input asp-for="ContactNumber" type="tel" class="form-control" autocomplete="tel" placeholder="+91 74016 66633" required />
+                                <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="CompanyName" class="form-label fw-bold">Company</label>
+                                <input asp-for="CompanyName" class="form-control" autocomplete="organization" placeholder="Company or organization" />
+                                <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="MailboxTier" class="form-label fw-bold">Number of Mailboxes <span class="text-danger">*</span></label>
+                                <select asp-for="MailboxTier" id="MigrationMailboxTier" class="form-select" required>
+                                    @foreach (var tier in Model.MailboxTierOptions)
+                                    {
+                                        <option value="@tier">@tier.Replace("Rs. ", "₹")</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="MailboxTier" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="CurrentEmailProvider" class="form-label fw-bold">Current Email Provider <span class="text-danger">*</span></label>
+                                <select asp-for="CurrentEmailProvider" class="form-select" required>
+                                    <option value="">-- Select current email provider --</option>
+                                    @foreach (var p in Model.CurrentProviderOptions)
+                                    {
+                                        <option value="@p">@p</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="CurrentEmailProvider" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="DestinationEmailService" class="form-label fw-bold">Email Service You Want to Move To <span class="text-danger">*</span></label>
+                                <select asp-for="DestinationEmailService" class="form-select" required>
+                                    <option value="">-- Select destination service --</option>
+                                    @foreach (var d in Model.DestinationServiceOptions)
+                                    {
+                                        <option value="@d">@d</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="DestinationEmailService" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ApproximateDataSize" class="form-label fw-bold">Approximate Email Data Size</label>
+                                <select asp-for="ApproximateDataSize" class="form-select">
+                                    <option value="">-- Select approximate size --</option>
+                                    @foreach (var s in Model.DataSizeOptions)
+                                    {
+                                        <option value="@s">@s</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="p-3 rounded-3 border" style="background:var(--ses-surface-2);border-color:var(--ses-border) !important;">
+                                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                        <div>
+                                            <small class="text-uppercase fw-bold d-block" style="color:var(--ses-cyan-dark);font-size:0.7rem;letter-spacing:0.05em;">Estimated Migration Price</small>
+                                            <small id="migration-tier-label" class="text-secondary">@Model.MailboxTier.Replace("Rs. ", "₹") (Applies across all supported email services)</small>
+                                        </div>
+                                        <div id="migration-tier-price" class="fs-4 fw-bold" style="color:var(--ses-navy);"><span class="ses-cur-sym">₹</span><span class="ses-cur-num">5,000</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="PreferredSchedule" class="form-label fw-bold">Preferred Migration Schedule</label>
+                                <select asp-for="PreferredSchedule" class="form-select">
+                                    <option value="">-- Select preferred schedule --</option>
+                                    @foreach (var sch in Model.ScheduleOptions)
+                                    {
+                                        <option value="@sch">@sch</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold d-block">What would you like to migrate?</label>
+                                <div class="d-flex flex-wrap gap-3">
+                                    @foreach (var dt in Model.DataTypeOptions)
+                                    {
+                                        var isChecked = Model.SelectedDataTypes.Contains(dt);
+                                        var chkId = "migtype-" + dt.Replace(" ", "").ToLowerInvariant();
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="SelectedDataTypes" value="@dt" id="@chkId" checked="@isChecked" />
+                                            <label class="form-check-label small fw-semibold" for="@chkId">@dt</label>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="AdditionalRequirements" class="form-label fw-bold">Additional Requirements / Message</label>
+                                <textarea asp-for="AdditionalRequirements" class="form-control" rows="4" placeholder="Share your domain name, mailbox details, calendar/contact priorities or timing requirements..."></textarea>
+                                <span asp-validation-for="AdditionalRequirements" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input asp-for="ConsentAccepted" class="form-check-input" type="checkbox" id="MigrationConsent" />
+                            <label class="form-check-label small" for="MigrationConsent">
+                                I would like to be contacted about my enquiry, and to receive offers and promotions from SuperEmailServers by email and WhatsApp.
+                            </label>
+                        </div>
+
+                        <div class="d-grid d-md-flex justify-content-md-center">
+                            <button type="submit" class="btn btn-ses-primary px-5 py-3">
+                                Submit Migration Enquiry <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. FINAL CTA BANNER (White Outer + Gradient Banner) -->
+<section class="ses-strip ses-strip-white" id="migration-cta">
+    <div class="container">
+        <div class="ses-cta-banner">
+            <h2 class="mb-3">Ready to Move Your Business Email?</h2>
+            <p class="mb-4 mx-auto text-white text-opacity-90" style="max-width:660px;">
+                Make your next email move with a clear plan. Tell us about your current email provider, the service you want to move to, and the number of mailboxes involved.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a class="btn ses-cta-btn-write" href="#migration-form">
+                    <i class="bi bi-envelope-fill" style="color:var(--ses-cyan-dark);"></i> Get in Touch
+                </a>
+                <a class="btn ses-cta-btn-wa" href="https://wa.me/917401666633?text=Hi%20SuperEmailServers%20team%2C%20I%20would%20like%20to%20plan%20a%20Business%20Email%20Migration%20to%20a%20new%20provider." target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp" style="color:#25D366;"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

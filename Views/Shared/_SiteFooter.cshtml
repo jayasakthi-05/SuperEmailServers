@@ -1,0 +1,70 @@
+<footer class="ses-footer" role="contentinfo">
+    <div class="container">
+        <div class="row g-4 justify-content-between">
+            <!-- 1. SuperEmailServers (Brand) -->
+            <div class="col-lg-4 col-md-12 mb-3 mb-lg-0">
+                <a class="ses-brand text-white mb-3 d-inline-flex" asp-controller="Home" asp-action="Index">
+                    <span class="ses-brand-mark">
+                        <img src="~/Images/logo-mark.svg" alt="SuperEmailServers.com logo" width="22" height="22" />
+                    </span>
+                    <span class="ses-brand-text">
+                        <span class="ses-brand-title text-white">Super<em style="color:var(--ses-accent-sky);">Email</em>Servers.com</span>
+                        <span class="ses-brand-badge" style="color:var(--ses-text-on-dark-muted);">Powered by CELEXSA</span>
+                    </span>
+                </a>
+                <p class="mt-2 mb-3 small" style="color:var(--ses-text-on-dark-muted);max-width:350px;">
+                    SuperEmailServers.com delivers reliable corporate email hosting and business email solutions on your own domain, supported by guided setup, ongoing email management, and planned email migration.
+                </p>
+            </div>
+
+            <!-- 2. Super Suite -->
+            <div class="col-lg-3 col-md-4 col-6">
+                <h5>Super Suite</h5>
+                <ul class="ses-footer-links">
+                    <li><a href="https://superemailservers.com/" target="_blank" rel="noopener">Email Servers</a></li>
+                    <li><a href="https://superftpservers.com/" target="_blank" rel="noopener">FTP Servers</a></li>
+                    <li><a href="https://supervpsservers.com/" target="_blank" rel="noopener">VPS Servers</a></li>
+                    <li><a href="https://superlinuxservers.com/" target="_blank" rel="noopener">Linux Servers</a></li>
+                    <li><a href="https://superwindowsservers.com/" target="_blank" rel="noopener">Windows Servers</a></li>
+                    <li><a href="https://supercloudservers.com/" target="_blank" rel="noopener">Cloud Servers</a></li>
+                    <li><a href="https://supermailservers.com/" target="_blank" rel="noopener">SMTP Servers</a></li>
+                </ul>
+            </div>
+
+            <!-- 3. Services -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <h5>Services</h5>
+                <ul class="ses-footer-links">
+                    <li><a href="/hybrid-email">Hybrid Email</a></li>
+                    <li><a href="/business-email">Business Email</a></li>
+                    <li><a href="/titan-business-email">Titan Business Email</a></li>
+                    <li><a href="/enterprise-email">Enterprise Email</a></li>
+                    <li><a href="/google-workspace">Google Workspace</a></li>
+                    <li><a href="/microsoft-365">Microsoft 365</a></li>
+                    <li><a href="/zoho-mail">Zoho Mail</a></li>
+                    <li><a href="/email-management">Email Management</a></li>
+                    <li><a href="/email-migration">Email Migration</a></li>
+                </ul>
+            </div>
+
+            <!-- 4. Resources -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <h5>Resources</h5>
+                <ul class="ses-footer-links">
+                    <li><a asp-controller="EmailServiceEnquiry" asp-action="Index">Support</a></li>
+                    <li><a asp-controller="EmailServiceEnquiry" asp-action="Index">Contact</a></li>
+                    <li><a href="/EmailServer#plans">Plans &amp; Pricing</a></li>
+                    <li><a href="/privacy-policy">Privacy &amp; Policy</a></li>
+                    <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="ses-footer-bottom">
+            <span>&copy; <span id="yr">@DateTime.UtcNow.Year</span> SuperEmailServers.com. All rights reserved.</span>
+            <div>
+                <span style="color:var(--ses-text-on-dark-muted);">Powered by <a href="https://www.celexsa.com/" target="_blank" rel="noopener" style="color:var(--ses-accent-sky);font-weight:700;">CELEXSA</a></span>
+            </div>
+        </div>
+    </div>
+</footer>

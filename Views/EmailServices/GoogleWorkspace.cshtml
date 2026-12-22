@@ -1,0 +1,6 @@
+@model SuperEmailServers.Mvc.Models.EmailServicePageViewModel
+@{
+    ViewData["Title"] = "Google Workspace | SuperEmailServers.com";
+    ViewData["Description"] = Model.Service.ShortDescription;
+}
+<partial name="_ServicePageTemplate" model="Model" />

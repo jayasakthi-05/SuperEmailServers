@@ -1,0 +1,605 @@
+@model SuperEmailServers.Mvc.Models.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Corporate Email Servers & Business Email Hosting | SuperEmailServers.com";
+    ViewData["Description"] = "Power your business communication with professional corporate email server solutions designed for businesses of different sizes. Compare Business Email, Titan, Enterprise, Google Workspace, Microsoft 365 and Zoho Mail.";
+}
+
+<!-- 1. HERO / BANNER (Matches Reference Hero Pattern #1: White Background, 2-Col Split + Hero Image & Bottom Stepper) -->
+<section class="ses-hero" id="overview">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="ses-tag">
+                    <i class="bi bi-envelope-at"></i> Corporate Email Servers
+                </span>
+                <h1 class="ses-hero-title">Professional Email Server Solutions for Your Business</h1>
+                <p class="ses-hero-desc">
+                    Power your business communication with secure, reliable domain-based corporate email hosting designed for businesses of every size, with guided setup and ongoing support.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-ses-primary" href="/EmailServer#top">
+                        Explore Email Solutions <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="ses-hero-trust">
+                    <span><i class="bi bi-check-circle-fill me-1"></i> Custom-domain addresses</span>
+                    <span><i class="bi bi-check-circle-fill me-1"></i> Webmail, desktop &amp; mobile access</span>
+                    <span><i class="bi bi-check-circle-fill me-1"></i> SPF, DKIM &amp; DMARC setup guidance</span>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="ses-hero-media-card">
+                    <img src="~/images/email-server-hero.jpg" alt="Corporate email server infrastructure" class="ses-hero-media-img" />
+                    <div class="ses-hero-top-pill">
+                        <span><i class="bi bi-shield-lock text-info me-1"></i> mail.yourcompany.com</span>
+                        <span class="ses-pill-stat">Domain-Based Email</span>
+                    </div>
+                    <div class="ses-hero-bottom-stepper">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge text-uppercase" style="background:var(--ses-cyan);font-size:0.65rem;">How It Works</span>
+                            <small class="text-light opacity-75">Simple 3-Step Onboarding</small>
+                        </div>
+                        <div class="ses-stepper-grid">
+                            <a href="#platforms" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">1</span>
+                                <div class="fw-bold">Choose Platform</div>
+                                <div class="opacity-75">Pick standalone or suite</div>
+                            </a>
+                            <a href="#security" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">2</span>
+                                <div class="fw-bold">Verify Domain</div>
+                                <div class="opacity-75">Configure DNS &amp; mailboxes</div>
+                            </a>
+                            <a href="/EmailServiceEnquiry" class="ses-stepper-item text-decoration-none">
+                                <span class="ses-stepper-num">3</span>
+                                <div class="fw-bold">Launch &amp; Send</div>
+                                <div class="opacity-75">Start with guided support</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. KEY BENEFITS (Matches Reference Flow #2: White Background, Centered Header + 3x2 Card Grid) -->
+<section class="ses-strip ses-strip-white pt-4" id="benefits">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Key Benefits</span>
+            <h2 class="ses-section-title">Why Choose SuperEmailServers Corporate Email?</h2>
+            <p class="ses-section-subtitle">
+                Give your organisation domain-based business email, clear platform choices, and structured onboarding from setup to everyday management.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-award"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Your Domain, Your Identity</h3>
+                    <p class="small text-secondary mb-0">Create consistent professional addresses such as firstname@@yourcompany.com instead of personal webmail.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-grid-1x2"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Choice of Six Platforms</h3>
+                    <p class="small text-secondary mb-0">Compare standalone Business Email, Titan and Enterprise Email against Google Workspace, Microsoft 365 and Zoho Mail.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-laptop"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Access From Anywhere</h3>
+                    <p class="small text-secondary mb-0">Connect smoothly via browser webmail, desktop apps like Outlook or Apple Mail, and mobile devices.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-people"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Centralised Team Administration</h3>
+                    <p class="small text-secondary mb-0">Provision employee mailboxes, shared addresses, aliases and forwarding rules cleanly as teams grow.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-shield-check"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Security &amp; DNS Authentication</h3>
+                    <p class="small text-secondary mb-0">Guidance for MX, SPF, DKIM and DMARC records paired with provider-supported spam and malware filtering.</p>
+                </article>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <article class="ses-card">
+                    <div class="ses-icon-box"><i class="bi bi-sliders2"></i></div>
+                    <h3 class="h5 fw-bold mb-2">Ongoing Email Administration</h3>
+                    <p class="small text-secondary mb-0">Dedicated support for user onboarding, departing staff access updates, aliases and mailbox configuration.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. SIX EMAIL SERVICE CARDS (Matches Reference Flow #3: Light Cyan Strip; Pricing lives on /EmailServer & Service Pages) -->
+<section class="ses-strip ses-strip-cyan" id="platforms">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Email Platforms</span>
+            <h2 class="ses-section-title">Choose the Platform That Fits Your Team</h2>
+            <p class="ses-section-subtitle">
+                From essential custom-domain mailboxes to full productivity suites. Explore each email service to view features and plans.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var svc in Model.Services)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <article class="ses-card d-flex flex-column">
+                        <div class="ses-icon-box">
+                            <i class="bi @svc.IconClass"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-1">@svc.Name</h3>
+                        <p class="small fw-semibold mb-2" style="color:var(--ses-cyan-dark);">@svc.Tagline</p>
+                        <p class="text-secondary flex-grow-1 mb-4">@svc.ShortDescription</p>
+                        <a class="btn btn-ses-outline w-100 mt-auto" href="@svc.RouteUrl">
+                            Explore More <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </article>
+                </div>
+            }
+        </div>
+
+        <div class="mt-4 p-4 rounded-4 ses-strip-navy d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <span class="badge mb-2" style="background:var(--ses-cyan);">All-in-One Comparison</span>
+                <h3 class="h4 text-white fw-bold mb-1">Want to compare Email Server plans &amp; pricing side by side?</h3>
+                <p class="mb-0 text-light opacity-75">Explore Basic, Business and Enterprise Email Server packages or request a tailored quote.</p>
+            </div>
+            <a class="btn btn-ses-primary" href="/EmailServer#plans">
+                Explore Email Server Plans <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 4. INTERACTIVE SOLUTION SIZING (Matches Reference Flow #4: White Background + Dark Navy 2-Column Card) -->
+<section class="ses-strip ses-strip-white" id="sizing">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Solution Sizing</span>
+            <h2 class="ses-section-title">Find the Right Email Setup for Your Team</h2>
+            <p class="ses-section-subtitle">Adjust your mailbox count, storage expectation and suite preference to see a tailored starting option.</p>
+        </div>
+
+        <div class="ses-estimator-card">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label for="ses-mailbox-slider" class="fw-bold mb-0">Number of Business Mailboxes</label>
+                            <span id="ses-mailbox-val" class="badge px-2 py-1" style="background:var(--ses-cyan);color:var(--ses-text-on-dark);font-size:0.82rem;">15 mailboxes</span>
+                        </div>
+                        <input type="range" id="ses-mailbox-slider" class="form-range ses-range" min="1" max="200" value="15" />
+                        <div class="d-flex justify-content-between small opacity-75">
+                            <span>1 mailbox</span>
+                            <span>50 mailboxes</span>
+                            <span>100 mailboxes</span>
+                            <span>200+ mailboxes</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="ses-storage-need" class="form-label fw-bold">Typical Mailbox Storage Need</label>
+                            <select id="ses-storage-need" class="form-select">
+                                <option value="basic">Light (5 – 10 GB per user)</option>
+                                <option value="standard" selected>Standard Business (20 – 30 GB)</option>
+                                <option value="high">High Capacity / Archiving (50 GB+)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ses-collab-need" class="form-label fw-bold">Productivity Suite Preference</label>
+                            <select id="ses-collab-need" class="form-select">
+                                <option value="email-only" selected>Dedicated Email Hosting Only</option>
+                                <option value="google">Google Workspace (Gmail + Drive/Meet)</option>
+                                <option value="microsoft">Microsoft 365 (Exchange + Office/Teams)</option>
+                                <option value="zoho">Zoho Mail / Zoho Workplace</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="ses-estimator-summary">
+                        <small class="text-uppercase fw-bold" style="color:#4FD1F0;letter-spacing:0.06em;">Suggested Starting Option</small>
+                        <h3 id="ses-rec-plan" class="h4 fw-bold text-white mt-2 mb-2">Business Plan (Email Server)</h3>
+                        <p id="ses-rec-reason" class="small text-light opacity-75 mb-3">
+                            Well suited for growing teams requiring centralised domain email and alias administration.
+                        </p>
+                        <div class="small text-info fw-semibold mb-3">
+                            <i class="bi bi-check-circle-fill me-1"></i> Guided DNS &amp; Mailbox Setup
+                        </div>
+                        <a id="ses-rec-link" class="btn btn-ses-primary w-100" asp-controller="EmailServiceEnquiry" asp-action="Index" asp-route-service="email-server" asp-route-package="business-plan" asp-fragment="contact-form">
+                            Request Quote for This Match <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. FEATURES & AUDIENCE TABS (Matches Reference Flow #5: Light Strip + Centered 2-Pill Switcher + Card Grid) -->
+<section class="ses-strip ses-strip-light" id="features">
+    <div class="container">
+        <div class="text-center mb-4">
+            <ul class="nav ses-pill-tabs" id="homeFeatureTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="hm-included-tab" data-bs-toggle="pill" data-bs-target="#hm-included-pane" type="button" role="tab" aria-controls="hm-included-pane" aria-selected="true">
+                        What Is Included
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="hm-audience-tab" data-bs-toggle="pill" data-bs-target="#hm-audience-pane" type="button" role="tab" aria-controls="hm-audience-pane" aria-selected="false">
+                        Who Is It For?
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="hm-included-pane" role="tabpanel" aria-labelledby="hm-included-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Features In Detail</span>
+                    <h2 class="ses-section-title">Email Tools and Capabilities</h2>
+                    <p class="ses-section-subtitle">Core capabilities available across business email hosting packages (exact features depend on your selected platform).</p>
+                </div>
+
+                @{
+                    var homeFeatures = new (string Icon, string Title, string Desc)[]
+                    {
+                        ("bi-at", "Custom-Domain Addresses", "Create individual mailboxes and departmental addresses on your verified domain."),
+                        ("bi-hdd", "Defined Mailbox Storage", "Per-user or pooled storage allocations clearly matched to your package."),
+                        ("bi-window", "Browser Webmail", "Access your company inbox cleanly from any supported browser without extra installs."),
+                        ("bi-phone", "Mobile & Desktop Sync", "Connect Outlook, Apple Mail and mobile mail apps via IMAP, POP, SMTP or ActiveSync."),
+                        ("bi-forward", "Aliases & Forwarding", "Configure alternate email addresses, role forwarders and auto-responders."),
+                        ("bi-people", "Groups & Shared Addresses", "Manage sales@@, accounts@@ and support@@ addresses for coordinated responses."),
+                        ("bi-shield-check", "Spam & Malware Protection", "Provider-supported threat filtering and attachment screening."),
+                        ("bi-sliders2", "Admin Management Console", "Create users, reset credentials and configure domain policies centrally."),
+                        ("bi-patch-check", "MX, SPF, DKIM & DMARC", "Guided domain authentication setup to strengthen deliverability.")
+                    };
+                }
+
+                <div class="row g-3">
+                    @foreach (var item in homeFeatures)
+                    {
+                        <div class="col-lg-4 col-md-6">
+                            <article class="ses-card">
+                                <div class="ses-icon-box"><i class="bi @item.Icon"></i></div>
+                                <h3 class="h5 fw-bold mb-1">@item.Title</h3>
+                                <p class="small text-secondary mb-0">@item.Desc</p>
+                            </article>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="hm-audience-pane" role="tabpanel" aria-labelledby="hm-audience-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Business Solutions</span>
+                    <h2 class="ses-section-title">Email for Every Kind of Organization</h2>
+                    <p class="ses-section-subtitle">Whatever your size or sector, select a corporate email platform aligned with your workflow.</p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-rocket-takeoff"></i></div><h3 class="h5 fw-bold mb-2">Startups &amp; Small Businesses</h3><p class="small text-secondary mb-0">Start with a credible domain email identity and scale users as your team grows.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-graph-up-arrow"></i></div><h3 class="h5 fw-bold mb-2">Growing Companies</h3><p class="small text-secondary mb-0">Standardise mailboxes, groups, aliases and storage across expanding departments.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-building"></i></div><h3 class="h5 fw-bold mb-2">Corporate Organisations</h3><p class="small text-secondary mb-0">Enforce centralised administration, retention policies and structured security controls.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-briefcase"></i></div><h3 class="h5 fw-bold mb-2">Agencies &amp; Consultants</h3><p class="small text-secondary mb-0">Keep client threads organised with role-based mailboxes and shared calendars.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-mortarboard"></i></div><h3 class="h5 fw-bold mb-2">Schools &amp; Institutions</h3><p class="small text-secondary mb-0">Manage bulk staff accounts, group lists and domain access policies cleanly.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-globe2"></i></div><h3 class="h5 fw-bold mb-2">Distributed Teams</h3><p class="small text-secondary mb-0">Unify remote staff on browser-first collaboration or Exchange/Outlook access.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-layers"></i></div><h3 class="h5 fw-bold mb-2">Hybrid &amp; Multi-Platform Teams</h3><p class="small text-secondary mb-0">Combine cloud suites with economical mailboxes seamlessly on one company domain.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-shield-check"></i></div><h3 class="h5 fw-bold mb-2">Regulated Industries</h3><p class="small text-secondary mb-0">Support SPF, DKIM, DMARC, two-factor authentication and retention across staff accounts.</p></article></div>
+                    <div class="col-lg-4 col-md-6 d-flex"><article class="ses-card w-100"><div class="ses-icon-box"><i class="bi bi-headset"></i></div><h3 class="h5 fw-bold mb-2">Support &amp; Operations Desks</h3><p class="small text-secondary mb-0">Organise high-volume team queues, role aliases and mobile mail access cleanly.</p></article></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. DEPLOYMENT & MANAGEMENT OPTIONS (Matches Reference Flow #6: White Strip + 2 Side-by-Side Cards) -->
+<section class="ses-strip ses-strip-white" id="management">
+    <div class="container">
+        <div class="ses-section-header">
+            <span class="ses-tag">Administration Level</span>
+            <h2 class="ses-section-title">Choose Your Email Administration Model</h2>
+            <p class="ses-section-subtitle">Manage day-to-day mailboxes yourself or let our Email Management team handle routine administration.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="ses-card d-flex flex-column" style="border-width:2px;border-color:var(--ses-border-strong);background:linear-gradient(160deg,var(--ses-surface-2) 0%,var(--ses-surface) 100%);">
+                    <div>
+                        <span class="ses-tag mb-3">Self-Administered</span>
+                        <h3 class="h3 fw-bold mb-2">Direct Domain &amp; Mailbox Control</h3>
+                        <p class="text-secondary mb-3">Best for businesses with internal IT administrators who want fast access to the provider control panel.</p>
+                    </div>
+                    <ul class="ses-plan-features">
+                        <li><i class="bi bi-check2-circle"></i><span>Full control over mailboxes, aliases and quotas</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Published MX, SPF, DKIM &amp; DMARC documentation</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Flexible seat additions and plan upgrades</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Standard support when configuration questions arise</span></li>
+                    </ul>
+                    <a class="btn btn-ses-outline w-100 mt-auto" href="/EmailServer#plans">Explore Email Server Plans</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="ses-card d-flex flex-column" style="border-width:2px;border-color:var(--ses-cyan);background:linear-gradient(160deg,var(--ses-bg-alt) 0%,var(--ses-surface) 100%);">
+                    <div>
+                        <span class="ses-tag mb-3">Email Management</span>
+                        <h3 class="h3 fw-bold mb-2">Ongoing Business Email Care</h3>
+                        <p class="text-secondary mb-3">Ideal for growing companies seeking hands-on help with new employee onboarding, access updates and mailbox configuration.</p>
+                    </div>
+                    <ul class="ses-plan-features">
+                        <li><i class="bi bi-check2-circle"></i><span>Account setup when new staff join your team</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Authorized access removal and role changes</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Aliases, forwarding and distribution group management</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Ongoing configuration support within agreed scope</span></li>
+                    </ul>
+                    <a class="btn btn-ses-primary w-100 mt-auto" href="/email-management">
+                        Explore Email Management <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. COMPARISON TABS (Matches Reference Flow #7: Light Strip + 2-Pill Switcher + Comparison Table) -->
+<section class="ses-strip ses-strip-light" id="compare">
+    <div class="container">
+        <div class="text-center mb-4">
+            <ul class="nav ses-pill-tabs" id="homeCompareTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="hcmp-platforms-tab" data-bs-toggle="pill" data-bs-target="#hcmp-platforms-pane" type="button" role="tab" aria-controls="hcmp-platforms-pane" aria-selected="true">
+                        Compare All Six Platforms
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="hcmp-guide-tab" data-bs-toggle="pill" data-bs-target="#hcmp-guide-pane" type="button" role="tab" aria-controls="hcmp-guide-pane" aria-selected="false">
+                        Standalone Mail vs. Suites
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="hcmp-platforms-pane" role="tabpanel" aria-labelledby="hcmp-platforms-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Platform Comparison</span>
+                    <h2 class="ses-section-title">Compare Corporate Email Services Side by Side</h2>
+                    <p class="ses-section-subtitle">Evaluate focus, ideal customer profile and what to verify before selecting.</p>
+                </div>
+
+                <div class="ses-table-wrap table-responsive">
+                    <table class="table ses-table">
+                        <thead>
+                            <tr>
+                                <th>Solution</th>
+                                <th>Main Value</th>
+                                <th>Best-Fit Customer</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var svc in Model.Services)
+                            {
+                                <tr>
+                                    <th scope="row">@svc.Name</th>
+                                    <td>@svc.Tagline</td>
+                                    <td>@svc.BestSuitedFor</td>
+                                    <td><a class="btn btn-sm btn-ses-outline" href="@svc.RouteUrl">Explore More</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="hcmp-guide-pane" role="tabpanel" aria-labelledby="hcmp-guide-tab">
+                <div class="ses-section-header">
+                    <span class="ses-tag">Decision Guide</span>
+                    <h2 class="ses-section-title">Standalone Business Email vs. Productivity Suites</h2>
+                    <p class="ses-section-subtitle">Quickly see whether dedicated mailboxes or a full suite fits your team better.</p>
+                </div>
+
+                <div class="ses-table-wrap table-responsive">
+                    <table class="table ses-table">
+                        <thead>
+                            <tr>
+                                <th>Consideration</th>
+                                <th>Standalone Mail (Business / Titan / Enterprise)</th>
+                                <th>Productivity Suites (Google Workspace / M365 / Zoho Workplace)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Primary Focus</th><td>Custom-domain email, contacts &amp; calendars</td><td>Email + cloud storage, video meetings &amp; office apps</td></tr>
+                            <tr><th scope="row">Client Access</th><td>Webmail, mobile apps &amp; IMAP/POP/SMTP</td><td>Native web/desktop/mobile ecosystems + Exchange/Gmail</td></tr>
+                            <tr><th scope="row">Action</th><td><a class="btn btn-sm btn-ses-outline" href="/business-email">View Business Email</a></td><td><a class="btn btn-sm btn-ses-primary" href="/google-workspace">View Workspace &amp; Suites</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. SECURITY & RELIABILITY (Matches Reference Flow #8: White Strip + 2-Column Split with 2x2 Card) -->
+<section class="ses-strip ses-strip-white" id="security">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="ses-tag">Security &amp; Deliverability</span>
+                <h2 class="ses-section-title">Built-In Protection for Business Communication</h2>
+                <p class="text-secondary mb-4">
+                    Protect your organisation's inbox reputation and user accounts with proper DNS authentication and provider-backed filtering controls.
+                </p>
+
+                <div class="d-flex gap-3 mb-3">
+                    <div class="ses-icon-box flex-shrink-0 mb-0"><i class="bi bi-shield-exclamation"></i></div>
+                    <div>
+                        <h3 class="h6 fw-bold mb-1">Spam, Malware &amp; Phishing Screening</h3>
+                        <p class="small text-secondary mb-0">Provider-supported filtering helps reduce malicious attachments, phishing and unwanted bulk mail.</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <div class="ses-icon-box flex-shrink-0 mb-0"><i class="bi bi-patch-check"></i></div>
+                    <div>
+                        <h3 class="h6 fw-bold mb-1">MX, SPF, DKIM &amp; DMARC Configuration</h3>
+                        <p class="small text-secondary mb-0">Authenticated domain records help receiving systems confirm that outbound emails are genuine.</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-3">
+                    <div class="ses-icon-box flex-shrink-0 mb-0"><i class="bi bi-person-lock"></i></div>
+                    <div>
+                        <h3 class="h6 fw-bold mb-1">Account Access &amp; Retention Options</h3>
+                        <p class="small text-secondary mb-0">Enable two-factor authentication, role-based administration and archiving on supported editions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="ses-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom" style="border-color:var(--ses-border) !important;">
+                        <div>
+                            <small class="text-uppercase fw-bold" style="color:var(--ses-cyan-dark);letter-spacing:0.06em;">Email Readiness</small>
+                            <h3 class="h4 fw-bold mb-0">Configured for Reliability</h3>
+                        </div>
+                        <i class="bi bi-shield-lock-fill fs-2" style="color:var(--ses-cyan);"></i>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6"><div class="ses-stat-tile"><div class="fw-bold fs-6 mb-1" style="color:var(--ses-navy);">7 Platforms</div><small class="text-secondary d-block">Standalone &amp; Suites</small></div></div>
+                        <div class="col-12 col-sm-6"><div class="ses-stat-tile"><div class="fw-bold fs-6 mb-1" style="color:var(--ses-navy);">DNS Auth</div><small class="text-secondary d-block">SPF, DKIM &amp; DMARC</small></div></div>
+                        <div class="col-12 col-sm-6"><div class="ses-stat-tile"><div class="fw-bold fs-6 mb-1" style="color:var(--ses-navy);">Multi-Device</div><small class="text-secondary d-block">Web, Desktop &amp; Mobile</small></div></div>
+                        <div class="col-12 col-sm-6"><div class="ses-stat-tile"><div class="fw-bold fs-6 mb-1" style="color:var(--ses-navy);">Admin Care</div><small class="text-secondary d-block">Scoped Management</small></div></div>
+                        <div class="col-12 col-sm-6"><div class="ses-stat-tile"><div class="fw-bold fs-6 mb-1" style="color:var(--ses-navy);">TLS &amp; Filtering</div><small class="text-secondary d-block">Spam &amp; Malware Defense</small></div></div>
+                        <div class="col-12 col-sm-6"><div class="ses-stat-tile"><div class="fw-bold fs-6 mb-1" style="color:var(--ses-navy);">Migration Ready</div><small class="text-secondary d-block">Planned Data Transfer</small></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. SUPPORT & EMAIL MANAGEMENT OVERVIEW (Matches Reference Flow #9: Light Strip + 2-Column Split + 4-Step Card) -->
+<section class="ses-strip ses-strip-light" id="support-overview">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="ses-tag">Administration &amp; Support</span>
+                <h2 class="ses-section-title">Ongoing Support for Your Business Mailboxes</h2>
+                <p class="text-secondary mb-4">
+                    From onboarding new employees and managing shared distribution lists to configuring Outlook and mobile mail apps, our Email Management service keeps your email environment organized.
+                </p>
+
+                <div class="p-4 rounded-4 border" style="background:var(--ses-cyan-bg);border-color:rgba(21,87,214,0.3) !important;">
+                    <h3 class="h5 fw-bold mb-1" style="color:var(--ses-navy);">Looking for ongoing email administration?</h3>
+                    <p class="small text-secondary mb-3">Visit our Email Management page to see how we support routine account setups, access updates and mailbox configuration.</p>
+                    <a class="btn btn-ses-primary" href="/email-management">
+                        Explore Email Management <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="ses-card p-4">
+                    <h3 class="h5 fw-bold mb-3">How Email Onboarding Works</h3>
+                    <div class="ses-step-row">
+                        <span class="ses-step-badge">1</span>
+                        <div>
+                            <div class="fw-bold">Select Email Platform</div>
+                            <small class="text-secondary">Choose Business Email, Titan, Enterprise, Google Workspace, Microsoft 365 or Zoho Mail.</small>
+                        </div>
+                    </div>
+                    <div class="ses-step-row">
+                        <span class="ses-step-badge">2</span>
+                        <div>
+                            <div class="fw-bold">Verify Domain &amp; DNS</div>
+                            <small class="text-secondary">Publish MX, SPF, DKIM and DMARC records accurately for your company domain.</small>
+                        </div>
+                    </div>
+                    <div class="ses-step-row">
+                        <span class="ses-step-badge">3</span>
+                        <div>
+                            <div class="fw-bold">Provision Mailboxes &amp; Groups</div>
+                            <small class="text-secondary">Set up user accounts, role aliases and shared departmental mailboxes.</small>
+                        </div>
+                    </div>
+                    <div class="ses-step-row">
+                        <span class="ses-step-badge">4</span>
+                        <div>
+                            <div class="fw-bold">Connect Devices &amp; Support</div>
+                            <small class="text-secondary">Configure browsers, desktop Outlook/Apple Mail and mobile mail apps cleanly.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. HOMEPAGE TABBED FAQ (Matches Reference Flow #10: White Strip + Search + Pill Tabs + Accordion) -->
+<section class="ses-strip ses-strip-white" id="faq">
+    <div class="container">
+        <partial name="_FaqTabsPartial" model="Model.FaqSection" />
+    </div>
+</section>
+
+<!-- 11. DIRECT CONSULTATION STRIP (Matches Reference Flow #11: Light Strip) -->
+<section class="ses-strip ses-strip-light" id="contact">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 text-center">
+                <span class="ses-tag">Direct Consultation</span>
+                <h2 class="ses-section-title">Ready to Discuss Your Business Email Requirements?</h2>
+                <p class="ses-section-subtitle mb-4">
+                    Share your desired email platform, number of mailboxes and domain goals through our Contact / Enquiry page so our team can assist.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a class="btn btn-ses-primary" asp-controller="EmailServiceEnquiry" asp-action="Index" asp-fragment="contact-form">
+                        Open Email Service Enquiry Form <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a class="btn btn-ses-outline" href="/email-management">
+                        Explore Email Management
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 12. BOTTOM CTA BANNER (Matches Reference Flow #12: White Outer Padding + Gradient Banner) -->
+<section class="ses-strip ses-strip-white">
+    <div class="container">
+        <div class="ses-cta-banner">
+            <h2 class="mb-3">Give every business conversation a professional beginning.</h2>
+            <p class="mb-4 mx-auto text-white text-opacity-90" style="max-width:660px;">
+                Explore our corporate email hosting solutions or speak with our specialist team to select and configure your domain email.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a class="btn ses-cta-btn-write" asp-controller="EmailServiceEnquiry" asp-action="Index" asp-fragment="contact-form">
+                    <i class="bi bi-envelope-fill" style="color:var(--ses-cyan-dark);"></i> Get in Touch
+                </a>
+                <a class="btn ses-cta-btn-wa" href="https://wa.me/917401666633?text=Hi%20SuperEmailServers%20team%2C%20I%20would%20like%20to%20enquire%20about%20corporate%20email%20solutions." target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp" style="color:#25D366;"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

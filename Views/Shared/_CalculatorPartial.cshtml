@@ -1,0 +1,171 @@
+@using System.Globalization
+@using System.Text.Json
+@using System.Text.RegularExpressions
+@inject SuperEmailServers.Mvc.Services.IEmailCatalogService CatalogService
+@model string
+
+@functions {
+    private static decimal ParseMonthlyRate(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw) || raw.Contains("Custom", StringComparison.OrdinalIgnoreCase))
+        {
+            return 0m;
+        }
+        var m = Regex.Match(raw.Replace(",", ""), @"\d+(?:\.\d+)?");
+        return m.Success && decimal.TryParse(m.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out var val)
+            ? val
+            : 0m;
+    }
+}
+
+@{
+    var allPlatforms = CatalogService.GetAllOfferings();
+    var defaultSlug = string.IsNullOrWhiteSpace(Model) ? "email-server" : Model;
+    var activePlatform = allPlatforms.FirstOrDefault(s => string.Equals(s.Slug, defaultSlug, StringComparison.OrdinalIgnoreCase))
+        ?? allPlatforms.First();
+    var activePlan = activePlatform.Packages.FirstOrDefault(p => p.IsHighlighted)
+        ?? activePlatform.Packages.First();
+    var isServerPlatform = string.Equals(activePlatform.Slug, "email-server", StringComparison.OrdinalIgnoreCase);
+    var unitLabel = isServerPlatform ? "server" : "mailbox";
+    var initQty = isServerPlatform ? 1 : 10;
+    var maxQty = isServerPlatform ? 10 : 200;
+
+    var annualMonths = activePlatform.AnnualBillingMonths > 0 ? activePlatform.AnnualBillingMonths : 10;
+    var isFixedAnnual = annualMonths == 12;
+    var scopedPlatforms = new[] { activePlatform };
+    var calcCatalog = scopedPlatforms.Select(s => new
+    {
+        slug = s.Slug,
+        name = s.Name,
+        annualMonths = s.AnnualBillingMonths > 0 ? s.AnnualBillingMonths : 10,
+        unitLabel = string.Equals(s.Slug, "email-server", StringComparison.OrdinalIgnoreCase) ? "server" : "mailbox",
+        packages = s.Packages.Select(p => new
+        {
+            slug = p.Slug,
+            name = p.Name,
+            storage = p.StorageCapacity,
+            rateInr = ParseMonthlyRate(p.PriceDisplay),
+            rateUsd = ParseMonthlyRate(p.UsdPriceDisplay),
+            priceDisplay = p.PriceDisplay,
+            usdPriceDisplay = p.UsdPriceDisplay ?? p.PriceDisplay,
+            isCustomQuote = p.PriceDisplay.Contains("Custom", StringComparison.OrdinalIgnoreCase)
+        })
+    });
+    var calcJson = JsonSerializer.Serialize(calcCatalog);
+}
+
+<div class="ses-section-header">
+    <span class="ses-tag">@activePlatform.Name Sizing &amp; Pricing</span>
+    <h2 class="ses-section-title">Interactive @activePlatform.Name Price Calculator</h2>
+    <p class="ses-section-subtitle">
+        @(isServerPlatform
+            ? "Select your dedicated Email Server tier and cluster node count to estimate your monthly and annual server investment."
+            : $"Select your {activePlatform.Name} package tier and mailbox count to estimate your monthly and annual investment.")
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="ses-estimator-card" data-default-service="@activePlatform.Slug" id="ses-calculator-card">
+            <script type="application/json" id="ses-calc-catalog-json">@Html.Raw(calcJson)</script>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <!-- 1. Page-Specific Email Platform (Fixed to Current Page) -->
+                    <div class="mb-3">
+                        <label class="fw-bold mb-1 d-block">
+                            <i class="bi bi-grid-1x2-fill text-info me-2"></i> Email Platform
+                        </label>
+                        <div class="form-control fw-semibold d-flex align-items-center">@activePlatform.Name</div>
+                        <input type="hidden" id="calc-platform-select" value="@activePlatform.Slug" />
+                    </div>
+
+                    <!-- 2. All Tiers for This Platform -->
+                    <div class="mb-3">
+                        <label for="calc-plan-select" class="fw-bold mb-1 d-block">
+                            <i class="bi bi-layers-fill text-info me-2"></i> @(isServerPlatform ? "Server Tier & TB Storage Edition" : "Plan Tier & Storage Edition")
+                        </label>
+                        <select id="calc-plan-select" class="form-select fw-semibold">
+                            @foreach (var pkg in activePlatform.Packages)
+                            {
+                                <option value="@pkg.Slug" selected="@(string.Equals(pkg.Slug, activePlan.Slug, StringComparison.OrdinalIgnoreCase))">
+                                    @pkg.Name (@pkg.StorageCapacity)
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- 3. Mailboxes / Server Nodes Slider -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="calc-mailboxes-slider" class="fw-bold mb-0">
+                                <i class="bi @(isServerPlatform ? "bi-hdd-rack-fill" : "bi-people-fill") text-info me-2"></i> @(isServerPlatform ? "Dedicated Mail Servers / Nodes" : "Business Mailboxes")
+                            </label>
+                            <span id="calc-mailboxes-val" class="badge px-2 py-1" style="background:var(--ses-cyan);color:var(--ses-text-on-dark);font-size:0.82rem;">@(isServerPlatform ? "1 Server" : "10 Mailboxes")</span>
+                        </div>
+                        <input type="range" class="form-range ses-range" id="calc-mailboxes-slider" min="1" max="@maxQty" step="1" value="@initQty" />
+                        <div class="d-flex justify-content-between small" style="color:var(--ses-text-on-dark-muted);">
+                            @if (isServerPlatform)
+                            {
+                                <span>1 Server</span>
+                                <span>3 Servers</span>
+                                <span>5 Servers</span>
+                                <span>10 Servers</span>
+                            }
+                            else
+                            {
+                                <span>1 Mailbox</span>
+                                <span>50 Mailboxes</span>
+                                <span>100 Mailboxes</span>
+                                <span>200 Mailboxes</span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- 4. Monthly / Yearly Billing Toggle (synced with Pricing section) -->
+                    <div class="mb-1">
+                        <label class="fw-bold mb-1 d-block">
+                            <i class="bi bi-calendar2-check-fill text-info me-2"></i> Billing Cycle
+                        </label>
+                        <div class="btn-group w-100" role="group" aria-label="Calculator Billing Cycle">
+                            <button type="button" class="btn btn-outline-light fw-bold ses-billing-btn" data-billing-cycle="monthly" aria-pressed="false">
+                                Monthly
+                            </button>
+                            <button type="button" class="btn btn-info text-white fw-bold ses-billing-btn active" data-billing-cycle="yearly" aria-pressed="true">
+                                @(isFixedAnnual ? "Yearly (12 Months)" : "Yearly (Save 17% · 2 Months Free)")
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estimated Investment Summary Column -->
+                <div class="col-lg-5">
+                    <div class="ses-estimator-summary text-center">
+                        <span class="text-uppercase small fw-bold" style="color:#4FD1F0;letter-spacing:0.08em;">Estimated Investment</span>
+                        <div class="my-3" id="calc-price-wrap">
+                            <span class="ses-cur-sym ses-cur-sym-lg fw-bold" style="color:#4FD1F0;" id="calc-currency-symbol">₹</span><span class="display-4 fw-bold text-white" id="calc-total-price">@(isServerPlatform ? "20,000" : "830")</span>
+                            <span class="small" style="color:#E6F0FC;" id="calc-period-label">/ month</span>
+                        </div>
+                        <div class="small fw-semibold mb-2" style="color:#4FD1F0;" id="calc-yearly-total">
+                            @(isServerPlatform ? "Billed ₹2,40,000 / year (Save ₹48,000 — 2 months free)" : "Billed ₹9,900 / year (Save ₹1,980 — 2 months free)")
+                        </div>
+                        <div class="badge ses-calc-plan-badge px-3 py-2 mb-3 mx-auto text-wrap" id="calc-rec-plan">
+                            @activePlatform.Name — @activePlan.Name
+                        </div>
+                        <p class="small mb-2" style="color:#E6F0FC;" id="calc-per-user">
+                            Base rate: @activePlan.PriceDisplay · @(isServerPlatform ? "1 server" : "10 mailboxes") · @activePlan.StorageCapacity
+                        </p>
+                        <p class="small mb-4" style="color:#B9CDE8;">
+                            @(isServerPlatform
+                                ? "Includes dedicated server provisioning, clean IP PTR, SPF/DKIM/DMARC & automated NVMe backups. Excl. 18% GST."
+                                : "Includes custom-domain setup, SPF/DKIM/DMARC DNS guidance and centralised admin control. Excl. 18% GST.")
+                        </p>
+                        <a href="/EmailServiceEnquiry?service=@activePlatform.Slug&package=@activePlan.Slug&mailboxes=@initQty#contact-form" class="btn btn-ses-primary w-100 justify-content-center" id="calc-apply-btn">
+                            Start with This Plan <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
