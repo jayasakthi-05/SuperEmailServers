@@ -33,19 +33,9 @@
     var annualMonths = Model.AnnualBillingMonths > 0 ? Model.AnnualBillingMonths : 10;
     var isFixedAnnual = annualMonths == 12;
     var colClass = Model.Packages.Count == 4 ? "col-xl-3 col-lg-6 col-md-6" : "col-lg-4 col-md-6";
-
-    var maxSavePkg = Model.Packages
-        .Where(p => !p.PriceDisplay.Contains("Custom", StringComparison.OrdinalIgnoreCase))
-        .OrderByDescending(p => ParseMonthlyRate(p.PriceDisplay))
-        .FirstOrDefault();
-    var maxAnnualSaveInr = !isFixedAnnual && maxSavePkg != null ? ParseMonthlyRate(maxSavePkg.PriceDisplay) * 2m : 0m;
-    var maxUnitLabel = DetectUnitLabel(maxSavePkg?.PriceDisplay);
-    var maxSaveText = maxAnnualSaveInr > 0
-        ? $"Save up to ₹{Math.Round(maxAnnualSaveInr).ToString("N0", CultureInfo.InvariantCulture)} / {maxUnitLabel} / year"
-        : "Transparent custom annual volume quotes";
 }
 
-<!-- Monthly / Yearly Billing Toggle + Yearly Highlight Pills -->
+<!-- Monthly / Yearly Billing Toggle + Highlight Pills -->
 <div class="ses-billing-toggle-wrap">
     <div class="ses-billing-toggle" role="group" aria-label="Billing Cycle Toggle">
         <button type="button" class="ses-billing-btn" data-billing-cycle="monthly" aria-pressed="false">
@@ -53,14 +43,6 @@
         </button>
         <button type="button" class="ses-billing-btn active" data-billing-cycle="yearly" aria-pressed="true">
             <span>Yearly</span>
-            @if (!isFixedAnnual)
-            {
-                <span class="ses-yearly-free-badge">Save 17% (2 Months Free)</span>
-            }
-            else
-            {
-                <span class="ses-yearly-free-badge">1-Year Term</span>
-            }
         </button>
     </div>
 
@@ -69,15 +51,18 @@
         <div class="ses-yearly-perks" data-yearly-perks>
             <div class="ses-yearly-perk-pill">
                 <i class="bi bi-gift" style="color:var(--ses-cyan-dark);"></i>
-                <span>Pay for 10 months, use for 12 (2 Months Free)</span>
+                <span data-perk-yearly="Pay for 10 months, use for 12 (2 Months Free)"
+                      data-perk-monthly="Save 20% off regular monthly pricing">Pay for 10 months, use for 12 (2 Months Free)</span>
             </div>
             <div class="ses-yearly-perk-pill">
-                <i class="bi bi-wallet2" style="color:var(--ses-cyan);"></i>
-                <span data-max-save-label="@maxSaveText">@maxSaveText</span>
+                <i class="bi bi-calendar-check" style="color:var(--ses-cyan);"></i>
+                <span data-perk-yearly="Save 20% on every yearly plan"
+                      data-perk-monthly="No long-term contract required">Save 20% on every yearly plan</span>
             </div>
             <div class="ses-yearly-perk-pill">
                 <i class="bi bi-shield-check" style="color:var(--ses-cyan-dark);"></i>
-                <span>Lock in your price for a full year</span>
+                <span data-perk-yearly="Lock in your price for a full year"
+                      data-perk-monthly="Flexible month-to-month billing">Lock in your price for a full year</span>
             </div>
         </div>
     }
@@ -92,10 +77,21 @@
         var usdRaw = !string.IsNullOrWhiteSpace(pkg.UsdPriceDisplay) ? pkg.UsdPriceDisplay : pkg.PriceDisplay;
         var monthlyUsd = ParseMonthlyRate(usdRaw);
 
+        var isEmailServer = string.Equals(Model.Slug, "email-server", StringComparison.OrdinalIgnoreCase);
+        var useSave20Format = !string.Equals(Model.Slug, "hybrid-email", StringComparison.OrdinalIgnoreCase);
+        var usdBase = isEmailServer ? monthlyUsd : (monthlyInr / 75m);
+        var dispMonthlyUsd = Math.Round(usdBase, 2, MidpointRounding.AwayFromZero);
+        var strikeInr = useSave20Format ? Math.Round(monthlyInr * 1.25m, MidpointRounding.AwayFromZero) : 0m;
+        var strikeUsd = useSave20Format ? Math.Round(usdBase * 1.25m, 2, MidpointRounding.AwayFromZero) : 0m;
+
         var annualInr = monthlyInr * annualMonths;
+        var annualUsd = Math.Round(usdBase * annualMonths, 2, MidpointRounding.AwayFromZero);
+        var yearlyStrikeInr = useSave20Format ? Math.Round(annualInr * 1.25m, MidpointRounding.AwayFromZero) : 0m;
+        var yearlyStrikeUsd = useSave20Format ? Math.Round(usdBase * annualMonths * 1.25m, 2, MidpointRounding.AwayFromZero) : 0m;
         var fullYearInr = monthlyInr * 12m;
-        var effMonthlyInr = Math.Round(annualInr / 12m);
+        var effMonthlyInr = Math.Round(annualInr / 12m, MidpointRounding.AwayFromZero);
         var saveInr = fullYearInr - annualInr;
+        var inrCulture = CultureInfo.GetCultureInfo("en-IN");
 
         <div class="@colClass d-flex">
             <article class="ses-pricing-card @(pkg.IsHighlighted ? "featured" : "")">
@@ -123,27 +119,50 @@
                          data-annual-months="@annualMonths"
                          data-unit-label="@unitLabel"
                          data-inr-monthly="@monthlyInr.ToString(CultureInfo.InvariantCulture)"
-                         data-usd-monthly="@monthlyUsd.ToString(CultureInfo.InvariantCulture)"
-                         data-billing-note="@pkg.BillingPeriod">
-                        <div class="ses-price-value">
-                            <span class="ses-price-amount"><span class="ses-cur-sym">₹</span><span class="ses-cur-num">@effMonthlyInr.ToString("N0", CultureInfo.InvariantCulture)</span></span>
-                            <span class="fs-6 fw-semibold text-secondary ses-price-unit">/ @unitLabel / month</span>
-                        </div>
-                        <div class="ses-price-billed">
-                            Billed ₹@Math.Round(annualInr).ToString("N0", CultureInfo.InvariantCulture) / year
+                         data-usd-monthly="@dispMonthlyUsd.ToString(CultureInfo.InvariantCulture)"
+                         data-inr-yearly="@Math.Round(annualInr).ToString(CultureInfo.InvariantCulture)"
+                         data-usd-yearly="@annualUsd.ToString(CultureInfo.InvariantCulture)"
+                         data-billing-note="@pkg.BillingPeriod"
+                         @if (useSave20Format)
+                         {
+                             <text>data-monthly-strike-inr="@strikeInr.ToString(CultureInfo.InvariantCulture)" data-monthly-strike-usd="@strikeUsd.ToString(CultureInfo.InvariantCulture)" data-yearly-strike-inr="@yearlyStrikeInr.ToString(CultureInfo.InvariantCulture)" data-yearly-strike-usd="@yearlyStrikeUsd.ToString(CultureInfo.InvariantCulture)" data-monthly-save-pct="20"</text>
+                         }>
+                        @if (useSave20Format)
+                        {
+                            <div class="ses-price-strike-row">
+                                <span class="ses-price-strike">₹@yearlyStrikeInr.ToString("N0", inrCulture)</span>
+                                <span class="ses-save-badge-inline">SAVE 20%</span>
+                            </div>
+                            <div class="ses-price-value">
+                                <span class="ses-price-amount"><span class="ses-cur-sym">₹</span><span class="ses-cur-num">@Math.Round(annualInr).ToString("N0", inrCulture)</span></span>
+                                <span class="fs-6 fw-semibold text-secondary ses-price-unit">/ year</span>
+                            </div>
+                            <div class="ses-price-billed d-none"></div>
+                            <div class="ses-save-pill d-none"></div>
+                            <div class="ses-price-period mt-2 d-none"></div>
+                        }
+                        else
+                        {
+                            <div class="ses-price-value">
+                                <span class="ses-price-amount"><span class="ses-cur-sym">₹</span><span class="ses-cur-num">@effMonthlyInr.ToString("N0", CultureInfo.InvariantCulture)</span></span>
+                                <span class="fs-6 fw-semibold text-secondary ses-price-unit">/ @unitLabel / month</span>
+                            </div>
+                            <div class="ses-price-billed">
+                                Billed ₹@Math.Round(annualInr).ToString("N0", CultureInfo.InvariantCulture) / year
+                                @if (!isFixedAnnual)
+                                {
+                                    <span class="ses-price-strike">(₹@Math.Round(fullYearInr).ToString("N0", CultureInfo.InvariantCulture))</span>
+                                }
+                            </div>
                             @if (!isFixedAnnual)
                             {
-                                <span class="ses-price-strike">(₹@Math.Round(fullYearInr).ToString("N0", CultureInfo.InvariantCulture))</span>
+                                <div class="ses-save-pill">
+                                    <i class="bi bi-tag-fill"></i>
+                                    <span>Save ₹@Math.Round(saveInr).ToString("N0", CultureInfo.InvariantCulture) — 2 months free (17% off)</span>
+                                </div>
                             }
-                        </div>
-                        @if (!isFixedAnnual)
-                        {
-                            <div class="ses-save-pill">
-                                <i class="bi bi-tag-fill"></i>
-                                <span>Save ₹@Math.Round(saveInr).ToString("N0", CultureInfo.InvariantCulture) — 2 months free (17% off)</span>
-                            </div>
+                            <div class="ses-price-period mt-2 d-none"></div>
                         }
-                        <div class="ses-price-period mt-2">Excl. 18% GST · Paid annually</div>
                     </div>
                 }
 
@@ -180,27 +199,16 @@
                     <div class="mt-1"><strong>Note:</strong> @pkg.Limitations</div>
                 </div>
 
-                <a class="btn @(pkg.IsHighlighted ? "btn-ses-primary" : "btn-ses-outline") w-100 mt-auto"
+                <a class="btn @(pkg.IsHighlighted ? "btn-ses-primary" : "btn-ses-outline") w-100 mt-auto ses-plan-cta"
                    asp-controller="EmailServiceEnquiry"
                    asp-action="Index"
                    asp-route-service="@Model.Slug"
                    asp-route-package="@pkg.Slug"
+                   asp-route-billing="yearly"
                    asp-fragment="contact-form">
-                    Choose This Plan <i class="bi bi-arrow-right"></i>
+                    Buy Now <i class="bi bi-arrow-right"></i>
                 </a>
             </article>
         </div>
     }
-</div>
-
-<div class="mt-4 p-3 p-md-4 rounded-4 border ses-plan-scope-note">
-    <div class="d-flex align-items-start gap-3">
-        <div class="ses-icon-box mb-0 flex-shrink-0" style="width:42px;height:42px;font-size:1.15rem;">
-            <i class="bi bi-info-circle"></i>
-        </div>
-        <div>
-            <h4 class="h6 fw-bold mb-1">Plan &amp; Licensing Scope</h4>
-            <p class="small text-secondary mb-0">@Model.InclusionNote</p>
-        </div>
-    </div>
 </div>

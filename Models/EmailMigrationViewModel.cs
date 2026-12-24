@@ -56,7 +56,7 @@ public class EmailMigrationViewModel
     public string? ApproximateDataSize { get; set; }
 
     [Display(Name = "What would you like to migrate?")]
-    public List<string> SelectedDataTypes { get; set; } = ["Email messages", "Folders"];
+    public List<string> SelectedDataTypes { get; set; } = [];
 
     [StringLength(120)]
     [Display(Name = "Preferred Migration Schedule")]

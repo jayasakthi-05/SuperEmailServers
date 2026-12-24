@@ -66,11 +66,11 @@
     </div>
 </section>
 
-<!-- 2. WHY CHOOSE PROFESSIONAL EMAIL MIGRATION? (White Strip) -->
+<!-- 2. WHY CHOOSE PROFESSIONAL EMAIL MIGRATION? (White Strip, 2-Col Split + Single 4-Row Safeguards Card) -->
 <section class="ses-strip ses-strip-white pt-4" id="why-migration">
     <div class="container">
         <div class="row g-5 align-items-center">
-            <div class="col-lg-5">
+            <div class="col-lg-6">
                 <span class="ses-tag">Why Professional Migration</span>
                 <h2 class="ses-section-title">Change Your Email Provider Without the Guesswork</h2>
                 <p class="text-secondary mb-3">
@@ -83,41 +83,57 @@
                     <a class="btn btn-ses-primary" href="#migration-form">
                         Request a Migration Quote <i class="bi bi-arrow-right"></i>
                     </a>
-                    <a class="btn btn-ses-outline" href="#migration-process">
-                        See How Migration Works
+                    <a class="btn btn-ses-outline" href="#what-we-migrate">
+                        What We Can Migrate
                     </a>
                 </div>
             </div>
 
-            <div class="col-lg-7">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <article class="ses-card">
-                            <div class="ses-icon-box"><i class="bi bi-clipboard-check"></i></div>
-                            <h3 class="h5 fw-bold mb-2">Migration Planning</h3>
+            <div class="col-lg-6">
+                <div class="ses-card p-4 p-md-5">
+                    <div class="d-flex align-items-center gap-2 mb-4 pb-3 border-bottom" style="border-color:var(--ses-border) !important;">
+                        <i class="bi bi-shield-check fs-4" style="color:var(--ses-cyan-dark);"></i>
+                        <h3 class="h5 fw-bold mb-0">Our 4 Migration Safeguards</h3>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="ses-icon-box flex-shrink-0 mb-0" style="width:42px;height:42px;font-size:1.1rem;">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-bold mb-1">1. Migration Planning</h4>
                             <p class="small text-secondary mb-0">We review your current email setup, users, and migration requirements before work begins.</p>
-                        </article>
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <article class="ses-card">
-                            <div class="ses-icon-box"><i class="bi bi-database-check"></i></div>
-                            <h3 class="h5 fw-bold mb-2">Data Handling</h3>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="ses-icon-box flex-shrink-0 mb-0" style="width:42px;height:42px;font-size:1.1rem;">
+                            <i class="bi bi-database-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-bold mb-1">2. Data Handling</h4>
                             <p class="small text-secondary mb-0">We plan the transfer of supported email data and confirm what can be migrated from your existing platform.</p>
-                        </article>
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <article class="ses-card">
-                            <div class="ses-icon-box"><i class="bi bi-calendar-check"></i></div>
-                            <h3 class="h5 fw-bold mb-2">Coordinated Transition</h3>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="ses-icon-box flex-shrink-0 mb-0" style="width:42px;height:42px;font-size:1.1rem;">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-bold mb-1">3. Coordinated Transition</h4>
                             <p class="small text-secondary mb-0">We work with you to plan the changeover and reduce avoidable disruption to everyday email use.</p>
-                        </article>
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <article class="ses-card">
-                            <div class="ses-icon-box"><i class="bi bi-check2-all"></i></div>
-                            <h3 class="h5 fw-bold mb-2">Post-Migration Checks</h3>
+
+                    <div class="d-flex gap-3">
+                        <div class="ses-icon-box flex-shrink-0 mb-0" style="width:42px;height:42px;font-size:1.1rem;">
+                            <i class="bi bi-check2-all"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-bold mb-1">4. Post-Migration Checks</h4>
                             <p class="small text-secondary mb-0">We help check the migrated email environment and address issues identified within the agreed scope.</p>
-                        </article>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -176,7 +192,7 @@
                 <article class="ses-card">
                     <div class="ses-icon-box"><i class="bi bi-globe"></i></div>
                     <h3 class="h5 fw-bold mb-2">Domain and Email Settings</h3>
-                    <p class="small text-secondary mb-0">Review relevant domain and email configuration requirements, including DNS records, as part of the transition.</p>
+                    <p class="small text-secondary mb-0">Review domain and email settings, including DNS records, as part of the transition.</p>
                 </article>
             </div>
         </div>
@@ -248,7 +264,7 @@
                     (3, "Destination Setup", "We help prepare the new email accounts and relevant settings for the migration."),
                     (4, "Email Data Migration", "We transfer the agreed, supported email data using the migration method selected for your setup."),
                     (5, "Verification and Changeover", "We check the migration results with you and coordinate the required email routing or DNS changes."),
-                    (6, "Post-Migration Support", "We help address migration-related issues identified during the agreed support period and provide handover guidance.")
+                    (6, "Post-Migration Support", "We resolve migration issues during the agreed support window with handover guidance.")
                 };
             }
             @foreach (var step in processSteps)
@@ -362,10 +378,7 @@
             <div class="tab-content" id="migrationQuoteTabsContent">
                 <!-- Tab 1: How Your Quote Is Calculated -->
                 <div class="tab-pane fade show active" id="tab-pane-calc" role="tabpanel" aria-labelledby="tab-btn-calc">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <span class="badge px-3 py-2 rounded-pill" style="background:var(--ses-cyan-bg);color:var(--ses-cyan-dark);">TRANSPARENT FACTORS</span>
-                        <h3 class="fw-bold mb-0">How Your Quote Is Calculated</h3>
-                    </div>
+                    <h3 class="fw-bold mb-3">How Your Quote Is Calculated</h3>
                     <p class="text-secondary mb-4">
                         Migration scope depends on what needs to move and how your email platforms connect. These are the factors we review:
                     </p>
@@ -416,10 +429,7 @@
 
                 <!-- Tab 2: Typical Migration Scopes -->
                 <div class="tab-pane fade" id="tab-pane-scopes" role="tabpanel" aria-labelledby="tab-btn-scopes">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <span class="badge px-3 py-2 rounded-pill" style="background:var(--ses-cyan-bg);color:var(--ses-cyan-dark);">SCOPE EXAMPLES</span>
-                        <h3 class="fw-bold mb-0">Typical Migration Scopes <span class="fs-6 fw-normal text-muted">(Informational — not priced plans)</span></h3>
-                    </div>
+                    <h3 class="fw-bold mb-3">Typical Migration Scopes <span class="fs-6 fw-normal text-muted">(Informational — not priced plans)</span></h3>
                     <p class="text-secondary mb-4">
                         These examples help teams understand how migrations are structured. The confirmed scope is always based on your submitted details.
                     </p>
@@ -477,10 +487,7 @@
 
                 <!-- Tab 3: What We Need From You -->
                 <div class="tab-pane fade" id="tab-pane-prep" role="tabpanel" aria-labelledby="tab-btn-prep">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <span class="badge px-3 py-2 rounded-pill" style="background:var(--ses-cyan-bg);color:var(--ses-cyan-dark);">PREPARATION</span>
-                        <h3 class="fw-bold mb-0">What We Need From You to Plan Your Migration</h3>
-                    </div>
+                    <h3 class="fw-bold mb-3">What We Need From You to Plan Your Migration</h3>
                     <p class="text-secondary mb-4">
                         Having these five details ready helps us review compatibility and prepare a clear migration scope quickly:
                     </p>
@@ -582,7 +589,7 @@
                             <i class="bi bi-send-fill me-1"></i> Request Your Migration Quote
                         </a>
                         <div class="mt-2 text-muted small">
-                            <i class="bi bi-telephone-fill me-1"></i> Or call: +91 7401 6666 33
+                            <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> Or call: <a href="tel:+917401666633" class="fw-semibold text-decoration-none" style="color:var(--ses-cyan-dark);" aria-label="Call SuperEmailServers at +91 7401 6666 33">+91 7401 6666 33</a>
                         </div>
                     </div>
                 </div>
@@ -598,8 +605,28 @@
     </div>
 </section>
 
-<!-- 9. REQUEST EMAIL MIGRATION FORM (Light Strip + Real Validated MVC Form) -->
-<section class="ses-strip ses-strip-light" id="migration-form">
+<!-- 9. FINAL CTA BANNER (Light Outer + Gradient Banner) -->
+<section class="ses-strip ses-strip-light" id="migration-cta">
+    <div class="container">
+        <div class="ses-cta-banner">
+            <h2 class="mb-3">Ready to Move Your Business Email?</h2>
+            <p class="mb-4 mx-auto text-white text-opacity-90" style="max-width:660px;">
+                Make your next email move with a clear plan. Tell us about your current email provider, the service you want to move to, and the number of mailboxes involved.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a class="btn ses-cta-btn-write" href="#migration-form">
+                    <i class="bi bi-envelope-fill" style="color:var(--ses-cyan-dark);"></i> Get in Touch
+                </a>
+                <a class="btn ses-cta-btn-wa" href="https://wa.me/917401666633?text=Hi%20SuperEmailServers%20team%2C%20I%20would%20like%20to%20plan%20a%20Business%20Email%20Migration%20to%20a%20new%20provider." target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp" style="color:#25D366;"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. REQUEST EMAIL MIGRATION FORM (White Strip + Real Validated MVC Form) -->
+<section class="ses-strip ses-strip-white" id="migration-form">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-9">
@@ -744,8 +771,8 @@
                                     {
                                         var isChecked = Model.SelectedDataTypes.Contains(dt);
                                         var chkId = "migtype-" + dt.Replace(" ", "").ToLowerInvariant();
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="SelectedDataTypes" value="@dt" id="@chkId" checked="@isChecked" />
+                                        <div class="form-check align-items-center mb-0">
+                                            <input class="form-check-input mt-0" type="checkbox" name="SelectedDataTypes" value="@dt" id="@chkId" checked="@isChecked" />
                                             <label class="form-check-label small fw-semibold" for="@chkId">@dt</label>
                                         </div>
                                     }
@@ -773,26 +800,6 @@
                         </div>
                     </form>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 10. FINAL CTA BANNER (White Outer + Gradient Banner) -->
-<section class="ses-strip ses-strip-white" id="migration-cta">
-    <div class="container">
-        <div class="ses-cta-banner">
-            <h2 class="mb-3">Ready to Move Your Business Email?</h2>
-            <p class="mb-4 mx-auto text-white text-opacity-90" style="max-width:660px;">
-                Make your next email move with a clear plan. Tell us about your current email provider, the service you want to move to, and the number of mailboxes involved.
-            </p>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-                <a class="btn ses-cta-btn-write" href="#migration-form">
-                    <i class="bi bi-envelope-fill" style="color:var(--ses-cyan-dark);"></i> Get in Touch
-                </a>
-                <a class="btn ses-cta-btn-wa" href="https://wa.me/917401666633?text=Hi%20SuperEmailServers%20team%2C%20I%20would%20like%20to%20plan%20a%20Business%20Email%20Migration%20to%20a%20new%20provider." target="_blank" rel="noopener noreferrer">
-                    <i class="bi bi-whatsapp" style="color:#25D366;"></i> WhatsApp Us
-                </a>
             </div>
         </div>
     </div>

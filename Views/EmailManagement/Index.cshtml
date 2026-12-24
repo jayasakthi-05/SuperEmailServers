@@ -18,8 +18,8 @@
                 </p>
 
                 <div class="d-flex flex-wrap gap-3">
-                    <a class="btn btn-ses-primary" href="#management-onboarding-form">
-                        Request Email Management Support <i class="bi bi-arrow-right"></i>
+                    <a class="btn btn-ses-primary" href="#support-levels">
+                        Get a Management Plan <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
 
@@ -53,7 +53,7 @@
                                 <div class="fw-bold">Define Scope</div>
                                 <div class="opacity-75">Agree access &amp; approvals</div>
                             </a>
-                            <a href="#how-it-works" class="ses-stepper-item text-decoration-none">
+                            <a href="#management-onboarding-form" class="ses-stepper-item text-decoration-none">
                                 <span class="ses-stepper-num">3</span>
                                 <div class="fw-bold">Ongoing Care</div>
                                 <div class="opacity-75">Handle approved requests</div>
@@ -82,6 +82,9 @@
                 <div class="d-flex flex-wrap gap-3">
                     <a class="btn btn-ses-primary" href="#support-levels">
                         View Support Levels <i class="bi bi-chevron-right"></i>
+                    </a>
+                    <a class="btn btn-ses-outline" href="#management-onboarding-form">
+                        Request Management Assistance
                     </a>
                 </div>
             </div>
@@ -153,13 +156,13 @@
             var manageTasks = new (string Icon, string Title, string Desc)[]
             {
                 ("bi-envelope-plus", "Email Account Setup", "Assistance with setting up business email accounts and preparing them for users."),
-                ("bi-people", "User Changes", "Support for adding users, updating account details, and handling account changes when employees join or leave."),
+                ("bi-people", "User Changes", "Add users, update account details, and handle changes when employees join or leave."),
                 ("bi-forward", "Mailbox and Alias Management", "Help with supported mailbox changes, aliases, and email forwarding arrangements."),
-                ("bi-key", "Access and Password Assistance", "Support with account access requests and password-related administration, subject to your provider's security procedures."),
+                ("bi-key", "Access and Password Assistance", "Help with access requests and password resets under your provider's security rules."),
                 ("bi-laptop", "Email Configuration", "Help configuring supported email settings on computers and mobile devices."),
                 ("bi-diagram-3", "Email Groups and Distribution Lists", "Assistance with setting up or updating supported groups used for team and department communication."),
                 ("bi-folder-check", "Mailbox Organization", "Guidance on mailbox settings, storage options, and ways to keep business email organized."),
-                ("bi-sliders", "Provider Administration Support", "Help with supported administrative tasks in your existing email platform.")
+                ("bi-sliders", "Provider Administration Support", "Help with supported administrative tasks and routine updates in your existing email platform.")
             };
         }
 
@@ -298,53 +301,46 @@
                 </div>
 
                 <div class="row g-4 justify-content-center">
-                    <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="col-lg-4 col-md-6 d-flex">
                         <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-shop"></i></div>
                             <h3 class="h5 fw-bold mb-2">Small Businesses</h3>
                             <p class="small text-secondary mb-0">Get help with everyday account setup and changes without having to manage every email task yourself.</p>
                         </article>
                     </div>
-                    <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="col-lg-4 col-md-6 d-flex">
                         <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-graph-up-arrow"></i></div>
                             <h3 class="h5 fw-bold mb-2">Growing Teams</h3>
                             <p class="small text-secondary mb-0">Make it easier to handle new users, changing roles, and additional mailboxes as your team expands.</p>
                         </article>
                     </div>
-                    <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="col-lg-4 col-md-6 d-flex">
                         <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-building"></i></div>
                             <h3 class="h5 fw-bold mb-2">Multi-Department Businesses</h3>
-                            <p class="small text-secondary mb-0">Keep account and group changes organized across departments, subject to your email platform's capabilities.</p>
+                            <p class="small text-secondary mb-0">Coordinate account and group changes across departments within platform capabilities.</p>
                         </article>
                     </div>
-                    <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="col-lg-4 col-md-6 d-flex">
                         <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-layers"></i></div>
                             <h3 class="h5 fw-bold mb-2">Multiple Email Services</h3>
                             <p class="small text-secondary mb-0">Get help coordinating supported email administration tasks across your email environment.</p>
                         </article>
                     </div>
-                    <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="col-lg-4 col-md-6 d-flex">
                         <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-laptop"></i></div>
                             <h3 class="h5 fw-bold mb-2">Remote &amp; Hybrid Teams</h3>
-                            <p class="small text-secondary mb-0">Keep employee mail configuration, shared groups, and device setups consistent across offices and remote staff.</p>
+                            <p class="small text-secondary mb-0">Keep mail settings, groups, and device setups consistent for office and remote staff.</p>
                         </article>
                     </div>
-                    <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="col-lg-4 col-md-6 d-flex">
                         <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-shield-lock"></i></div>
                             <h3 class="h5 fw-bold mb-2">Security-Minded Firms</h3>
-                            <p class="small text-secondary mb-0">Ensure departing employee access removal, forwarders, and role updates follow your authorised approval process.</p>
-                        </article>
-                    </div>
-                    <div class="col-lg-3 col-md-6 d-flex">
-                        <article class="ses-card w-100">
-                            <div class="ses-icon-box"><i class="bi bi-person-workspace"></i></div>
-                            <h3 class="h5 fw-bold mb-2">Founders Without IT Staff</h3>
-                            <p class="small text-secondary mb-0">Delegate routine mailbox provisioning, alias changes, and outlook/mobile setup instead of handling admin yourself.</p>
+                            <p class="small text-secondary mb-0">Run access removal, forwarders, and role updates through your approval process.</p>
                         </article>
                     </div>
                 </div>
@@ -359,39 +355,32 @@
                 </div>
 
                 <div class="row g-4 justify-content-center">
-                    <div class="col-lg-4 col-md-6">
-                        <article class="ses-card">
+                    <div class="col-lg-3 col-md-6 d-flex">
+                        <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-person-check"></i></div>
                             <h3 class="h5 fw-bold mb-2">Defined Access</h3>
                             <p class="small text-secondary mb-0">We work within the permissions and access arrangements agreed with your business.</p>
                         </article>
                     </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="ses-card">
+                    <div class="col-lg-3 col-md-6 d-flex">
+                        <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-check2-square"></i></div>
                             <h3 class="h5 fw-bold mb-2">Authorized Changes</h3>
                             <p class="small text-secondary mb-0">Account and configuration changes are handled through the agreed request and approval process.</p>
                         </article>
                     </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="ses-card">
+                    <div class="col-lg-3 col-md-6 d-flex">
+                        <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-cpu"></i></div>
                             <h3 class="h5 fw-bold mb-2">Platform-Aware Support</h3>
                             <p class="small text-secondary mb-0">We consider the capabilities and limitations of your current email provider before confirming a task.</p>
                         </article>
                     </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="ses-card">
+                    <div class="col-lg-3 col-md-6 d-flex">
+                        <article class="ses-card w-100">
                             <div class="ses-icon-box"><i class="bi bi-chat-left-text"></i></div>
                             <h3 class="h5 fw-bold mb-2">Clear Communication</h3>
                             <p class="small text-secondary mb-0">We explain what is needed, what has been completed, and when further action may be required.</p>
-                        </article>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <article class="ses-card">
-                            <div class="ses-icon-box"><i class="bi bi-file-text"></i></div>
-                            <h3 class="h5 fw-bold mb-2">Support With a Defined Scope</h3>
-                            <p class="small text-secondary mb-0">The tasks, response arrangements, and support period are confirmed before service begins.</p>
                         </article>
                     </div>
                 </div>
@@ -468,50 +457,15 @@
     </div>
 </section>
 
-<!-- 7. HOW EMAIL MANAGEMENT WORKS (Light Strip + 5 Numbered Steps) -->
-<section class="ses-strip ses-strip-light" id="how-it-works">
-    <div class="container">
-        <div class="ses-section-header">
-            <span class="ses-tag">How Email Management Works</span>
-            <h2 class="ses-section-title">A Straightforward Process for Everyday Email Administration</h2>
-            <p class="ses-section-subtitle">From reviewing your platform permissions to confirming completed requests cleanly.</p>
-        </div>
-
-        @{
-            var steps = new (int Num, string Title, string Desc)[]
-            {
-                (1, "Understand Your Setup", "We review your current email provider, number of users, and the type of support your business needs."),
-                (2, "Agree on the Scope", "We confirm which tasks are included, how requests should be submitted, and who is authorized to request changes."),
-                (3, "Set Up Your Management Process", "We establish the agreed process for account changes, user requests, and email configuration support."),
-                (4, "Handle Your Requests", "Our team works on approved requests within the agreed service scope and access permissions."),
-                (5, "Confirm the Outcome", "We communicate completed tasks and flag any items that need further action from your team or email provider.")
-            };
-        }
-
-        <div class="row g-4 justify-content-center">
-            @foreach (var s in steps)
-            {
-                <div class="col-lg-4 col-md-6">
-                    <article class="ses-card">
-                        <span class="ses-step-badge mb-3">@s.Num</span>
-                        <h3 class="h5 fw-bold mb-2">@s.Title</h3>
-                        <p class="small text-secondary mb-0">@s.Desc</p>
-                    </article>
-                </div>
-            }
-        </div>
-    </div>
-</section>
-
-<!-- 8. EMAIL MANAGEMENT FAQS (White Strip + Reference Pill Tabs) -->
-<section class="ses-strip ses-strip-white" id="faq">
+<!-- 7. EMAIL MANAGEMENT FAQS (Light Strip + Reference Pill Tabs) -->
+<section class="ses-strip ses-strip-light" id="faq">
     <div class="container">
         <partial name="_FaqTabsPartial" model="Model.FaqSection" />
     </div>
 </section>
 
-<!-- 9. FINAL CALL TO ACTION (Light Outer + Gradient Banner -> Get in Touch & WhatsApp Us) -->
-<section class="ses-strip ses-strip-light" id="management-cta">
+<!-- 8. FINAL CALL TO ACTION (White Outer + Gradient Banner -> Get in Touch & WhatsApp Us) -->
+<section class="ses-strip ses-strip-white" id="management-cta">
     <div class="container">
         <div class="ses-cta-banner">
             <h2 class="mb-3">Need Help Managing Your Business Email?</h2>
@@ -530,8 +484,8 @@
     </div>
 </section>
 
-<!-- 10. REQUEST MANAGED EMAIL ONBOARDING FORM (Right above Footer) -->
-<section class="ses-strip ses-strip-white" id="management-onboarding-form">
+<!-- 9. REQUEST MANAGED EMAIL ONBOARDING FORM (Right above Footer) -->
+<section class="ses-strip ses-strip-light" id="management-onboarding-form">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-9">
@@ -608,6 +562,7 @@
                             <div class="col-12">
                                 <label asp-for="SupportLevel" class="form-label fw-bold">Support Level</label>
                                 <select asp-for="SupportLevel" id="ManagementSupportLevel" class="form-select" required>
+                                    <option value="">Select a Support Level</option>
                                     @foreach (var tier in Model.SupportLevelOptions)
                                     {
                                         <option value="@tier">@tier</option>

@@ -672,20 +672,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ses-cur-sym {
-  display: inline-block;
-  font-size: 0.62em;
-  font-weight: 700;
-  vertical-align: top;
-  line-height: 1;
-  position: relative;
-  top: 0.02em;
-  margin-right: 0.16rem;
+  display: inline;
+  font-size: 0.9em;
+  font-weight: 800;
+  color: var(--ses-cyan);
+  vertical-align: baseline;
+  line-height: inherit;
+  position: static;
+  margin-right: 0.14rem;
 }
 
 .ses-cur-sym-lg {
-  font-size: 1.75rem;
-  top: 0.08rem;
-  margin-right: 0.22rem;
+  font-size: 2.35rem;
+  font-weight: 800;
+  vertical-align: baseline;
+  position: static;
+  margin-right: 0.2rem;
 }
 
 .ses-price-period {
@@ -992,6 +994,37 @@ h1, h2, h3, h4, h5, h6 {
   margin-left: 0.3rem;
 }
 
+.ses-price-strike-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.ses-price-strike-row .ses-price-strike {
+  margin-left: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #6B82A1;
+}
+
+.ses-save-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  background: #E8F1FE;
+  color: var(--ses-cyan);
+  border: 1px solid #BCD5FA;
+  border-radius: 999px;
+  padding: 0.16rem 0.62rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .ses-save-pill {
   display: inline-flex;
   align-items: center;
@@ -1009,6 +1042,140 @@ h1, h2, h3, h4, h5, h6 {
 .ses-plan-scope-note {
   background: #E3EEFC !important;
   border-color: #B5CEF2 !important;
+}
+
+/* Custom accessible currency-colored select dropdown (native <option> cannot color ₹/$) */
+.ses-select-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.ses-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.ses-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  background-color: var(--ses-input-bg);
+  color: var(--ses-text);
+  border: 1px solid var(--ses-border);
+  border-radius: 12px;
+  padding: 0.56rem 0.9rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ses-select-trigger:focus,
+.ses-select-wrap.is-open .ses-select-trigger {
+  outline: none;
+  border-color: var(--ses-cyan);
+  box-shadow: 0 0 0 0.22rem rgba(30, 99, 233, 0.2);
+}
+
+.ses-select-trigger-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ses-select-chevron {
+  flex-shrink: 0;
+  color: var(--ses-text-2);
+  font-size: 0.85rem;
+  transition: transform 0.18s ease;
+}
+
+.ses-select-wrap.is-open .ses-select-chevron {
+  transform: rotate(180deg);
+}
+
+.ses-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  background: var(--ses-input-bg);
+  border: 1px solid var(--ses-border-strong);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(8, 28, 58, 0.14);
+  padding: 0.35rem;
+  max-height: 320px;
+  overflow-y: auto;
+  display: none;
+}
+
+.ses-select-wrap.is-open .ses-select-menu {
+  display: block;
+}
+
+.ses-select-group-label {
+  padding: 0.45rem 0.7rem 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ses-navy);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.ses-select-option {
+  padding: 0.48rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  color: var(--ses-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ses-select-option.is-grouped {
+  padding-left: 1.15rem;
+}
+
+.ses-select-option:hover,
+.ses-select-option.is-focused {
+  background: #E3EEFC;
+}
+
+.ses-select-option.is-selected {
+  background: #D3E4FB;
+  color: var(--ses-navy);
+  font-weight: 600;
+}
+
+.ses-select-option-check {
+  color: var(--ses-cyan);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.ses-select-wrap .ses-cur-sym {
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--ses-cyan);
+  margin-right: 0.04rem;
+}
+
+.ses-select-option.is-selected .ses-cur-sym {
+  color: var(--ses-cyan-dark);
 }
 
 @media (max-width: 991.98px) {
@@ -1300,15 +1467,19 @@ textarea:focus {
   flex-shrink: 0;
   width: 1.12rem;
   height: 1.12rem;
-  border: 1.5px solid var(--ses-border-strong);
+  border: 1.5px solid #6B8CC0;
   border-radius: 0.28rem;
-  background-color: var(--ses-surface) !important;
+  background-color: var(--ses-input-bg) !important;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
   background-repeat: no-repeat;
   background-position: center;
   background-size: 0.85rem 0.85rem;
+}
+
+.form-check.align-items-center .form-check-input {
+  margin-top: 0 !important;
 }
 
 .form-check .form-check-input:checked {
@@ -1799,9 +1970,9 @@ textarea:focus {
   }
 
   .ses-cur-sym-lg {
-    font-size: 1.35rem;
-    top: 0.06rem;
-    margin-right: 0.18rem;
+    font-size: 1.85rem;
+    position: static;
+    margin-right: 0.16rem;
   }
 
   .ses-estimator-card .d-flex.justify-content-between.small {

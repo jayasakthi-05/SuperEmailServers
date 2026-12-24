@@ -13,6 +13,86 @@
             : 0m;
     }
 
+    private static string DetectUnitLabel(string? raw)
+    {
+        if (!string.IsNullOrWhiteSpace(raw) && raw.Contains("server", StringComparison.OrdinalIgnoreCase))
+            return "server";
+        if (!string.IsNullOrWhiteSpace(raw) && raw.Contains("user", StringComparison.OrdinalIgnoreCase))
+            return "user";
+        return "mailbox";
+    }
+
+    private static string FormatInrAmount(decimal value)
+    {
+        var inrCulture = CultureInfo.GetCultureInfo("en-IN");
+        var rounded = Math.Round(value, 2);
+        return rounded == Math.Truncate(rounded)
+            ? rounded.ToString("N0", inrCulture)
+            : rounded.ToString("N2", inrCulture);
+    }
+
+    private static (string CleanSlug, bool IsYearly) ParsePackageSelection(string? rawValue)
+    {
+        if (string.IsNullOrWhiteSpace(rawValue))
+            return (string.Empty, false);
+
+        const string yearlySuffix = "::yearly";
+        if (rawValue.EndsWith(yearlySuffix, StringComparison.OrdinalIgnoreCase))
+            return (rawValue[..^yearlySuffix.Length], true);
+
+        return (rawValue, false);
+    }
+
+    private static (string SummaryPrice, string BillingNote, string OptionLabel) BuildPackageDisplay(
+        string packageName,
+        string? rawPrice,
+        string? fallbackBillingPeriod,
+        int annualMonths,
+        bool isUsd,
+        bool isYearly,
+        bool isEmailServer)
+    {
+        var safeRaw = rawPrice ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(safeRaw) || safeRaw.Contains("Custom", StringComparison.OrdinalIgnoreCase))
+        {
+            var customNote = isUsd
+                ? "Tailored annual enterprise contract · Excl. taxes"
+                : ((fallbackBillingPeriod ?? "Custom annual agreement").Replace(" · Excl. 18% GST", "", StringComparison.OrdinalIgnoreCase));
+            return (safeRaw, customNote, $"{packageName} ({safeRaw})");
+        }
+
+        var monthly = ParseMonthlyRate(safeRaw);
+        if (monthly <= 0m)
+        {
+            return (safeRaw, fallbackBillingPeriod ?? string.Empty, $"{packageName} ({safeRaw})");
+        }
+
+        var inrBase = isUsd ? 0m : monthly;
+        var usdBase = isUsd ? monthly : 0m;
+        var yearly = monthly * annualMonths;
+
+        if (isUsd)
+        {
+            var mStr = usdBase.ToString("N2", CultureInfo.InvariantCulture);
+            var yrStr = yearly.ToString("N2", CultureInfo.InvariantCulture);
+            if (isYearly)
+            {
+                return ($"${yrStr} / year", "", $"{packageName} — Yearly (${yrStr} / year)");
+            }
+            return ($"${mStr} / month", "", $"{packageName} — Monthly (${mStr} / month)");
+        }
+        else
+        {
+            var mStr = FormatInrAmount(Math.Round(inrBase));
+            var yrStr = FormatInrAmount(Math.Round(yearly));
+            if (isYearly)
+            {
+                return ($"₹{yrStr} / year", "", $"{packageName} — Yearly (₹{yrStr} / year)");
+            }
+            return ($"₹{mStr} / month", "", $"{packageName} — Monthly (₹{mStr} / month)");
+        }
+    }
+
     private static Microsoft.AspNetCore.Html.IHtmlContent FormatPriceHtml(string? raw)
     {
         if (string.IsNullOrWhiteSpace(raw))
@@ -51,13 +131,43 @@
         ?? availableServices.FirstOrDefault();
     var selectedServiceSlug = selectedServiceObj?.Slug ?? Model.SelectedServiceSlug ?? string.Empty;
     var selectedServiceName = selectedServiceObj?.Name ?? Model.ResolvedServiceName;
-    var selectedPackages = selectedServiceObj?.Packages ?? Array.Empty<SuperEmailServers.Mvc.Models.EmailPackagePlan>();
-    var defaultPackageSlug = selectedPackages.FirstOrDefault()?.Slug ?? Model.SelectedPackageSlug ?? string.Empty;
-
     var isEmbedded = !string.IsNullOrWhiteSpace(Model.ReturnUrl);
     var useH2Heading = isEmbedded || (ViewData["UseH2ForForm"] as bool? == true);
-    var showSelectedPrefix = Model.HasPreselectedSolution;
+    var showSelectedPrefix = !isEmbedded && Model.HasPreselectedSolution;
+    var showOnlySelectedPackage = !isEmbedded && Model.HasPreselectedSolution;
     var isHybridForm = string.Equals(selectedServiceSlug, "hybrid-email", StringComparison.OrdinalIgnoreCase);
+
+    var selectedPackages = selectedServiceObj?.Packages ?? Array.Empty<SuperEmailServers.Mvc.Models.EmailPackagePlan>();
+    var selectedAnnualMonths = selectedServiceObj?.AnnualBillingMonths > 0 ? selectedServiceObj.AnnualBillingMonths : 10;
+    var (parsedPkgSlug, parsedIsYearly) = ParsePackageSelection(Model.SelectedPackageSlug);
+    var activePackageObj = selectedPackages.FirstOrDefault(p => string.Equals(p.Slug, parsedPkgSlug, StringComparison.OrdinalIgnoreCase))
+        ?? selectedPackages.FirstOrDefault();
+    var activeIsCustom = activePackageObj?.PriceDisplay.Contains("Custom", StringComparison.OrdinalIgnoreCase) == true;
+    var activeIsYearly = showOnlySelectedPackage && !activeIsCustom && parsedIsYearly;
+    var activeOptionValue = activePackageObj is null
+        ? string.Empty
+        : (activeIsYearly ? $"{activePackageObj.Slug}::yearly" : activePackageObj.Slug);
+    var isSelectedEmailServer = !string.Equals(selectedServiceSlug, "hybrid-email", StringComparison.OrdinalIgnoreCase);
+    var exactUsdForActive = string.Equals(selectedServiceSlug, "email-server", StringComparison.OrdinalIgnoreCase)
+        ? (activePackageObj?.UsdPriceDisplay ?? Model.ResolvedPackageUsdPrice)
+        : (activeIsCustom ? "Custom Quote" : $"${Math.Round(ParseMonthlyRate(activePackageObj?.PriceDisplay) / 75m, 6, MidpointRounding.AwayFromZero).ToString(CultureInfo.InvariantCulture)} / month");
+    var initialSummaryInr = BuildPackageDisplay(
+        activePackageObj?.Name ?? Model.ResolvedPackageName,
+        activePackageObj?.PriceDisplay ?? Model.ResolvedPackagePrice,
+        activePackageObj?.BillingPeriod ?? Model.ResolvedBillingPeriod,
+        selectedAnnualMonths,
+        false,
+        activeIsYearly,
+        isSelectedEmailServer);
+    var initialSummaryUsd = BuildPackageDisplay(
+        activePackageObj?.Name ?? Model.ResolvedPackageName,
+        exactUsdForActive,
+        activePackageObj?.BillingPeriod ?? Model.ResolvedBillingPeriod,
+        selectedAnnualMonths,
+        true,
+        activeIsYearly,
+        isSelectedEmailServer);
+    var defaultPackageSlug = selectedPackages.FirstOrDefault()?.Slug ?? Model.SelectedPackageSlug ?? string.Empty;
 
     // Hybrid Email primary (Google Workspace) + secondary options (only populated when rendering Hybrid form)
     SuperEmailServers.Mvc.Models.EmailServiceOffering? gwService = null;
@@ -189,8 +299,8 @@
                 </div>
                 <div class="col-md-4">
                     <small class="text-uppercase fw-bold d-block" style="color:var(--ses-cyan-dark);font-size:0.7rem;">@(showSelectedPrefix ? "Selected Package Price" : "Package Price")</small>
-                    <span id="summary-package-price" class="fw-bold fs-5 d-inline-block" style="color:var(--ses-navy);" data-inr="@Model.ResolvedPackagePrice" data-usd="@Model.ResolvedPackageUsdPrice">@FormatPriceHtml(Model.ResolvedPackagePrice)</span>
-                    <small id="summary-billing-period" class="d-block text-secondary">@Model.ResolvedBillingPeriod</small>
+                    <span id="summary-package-price" class="fw-bold fs-5 d-inline-block" style="color:var(--ses-navy);" data-inr="@initialSummaryInr.SummaryPrice" data-usd="@initialSummaryUsd.SummaryPrice">@FormatPriceHtml(initialSummaryInr.SummaryPrice)</span>
+                    <small id="summary-billing-period" class="d-block text-secondary">@initialSummaryInr.BillingNote</small>
                 </div>
             </div>
             <div class="mt-2 pt-2 border-top small fw-semibold" style="border-color:rgba(21,87,214,0.25) !important;color:var(--ses-success-ink);">
@@ -300,10 +410,36 @@
 
                 <div class="col-md-6">
                     <label asp-for="SelectedPackageSlug" class="form-label fw-bold">@(showSelectedPrefix ? "Selected Pricing Package" : "Pricing Package")</label>
-                    <select asp-for="SelectedPackageSlug" class="form-select" id="SelectedPackageSlug">
-                        @foreach (var pkg in selectedPackages)
+                    <select name="SelectedPackageSlug" class="form-select" id="SelectedPackageSlug" data-only-selected="@(showOnlySelectedPackage ? "true" : "false")">
+                        @if (showOnlySelectedPackage && activePackageObj is not null)
                         {
-                            <option value="@pkg.Slug">@pkg.Name (@pkg.PriceDisplay)</option>
+                            var singleOpt = BuildPackageDisplay(activePackageObj.Name, activePackageObj.PriceDisplay, activePackageObj.BillingPeriod, selectedAnnualMonths, false, activeIsYearly, isSelectedEmailServer);
+                            <option value="@activeOptionValue" selected="selected">@singleOpt.OptionLabel</option>
+                        }
+                        else
+                        {
+                            var standardPkgs = selectedPackages.Where(p => !p.PriceDisplay.Contains("Custom", StringComparison.OrdinalIgnoreCase)).ToList();
+                            var customPkgs = selectedPackages.Where(p => p.PriceDisplay.Contains("Custom", StringComparison.OrdinalIgnoreCase)).ToList();
+
+                            <optgroup label="Monthly Packages">
+                                @for (var i = 0; i < standardPkgs.Count; i++)
+                                {
+                                    var pkg = standardPkgs[i];
+                                    var optMonthly = BuildPackageDisplay(pkg.Name, pkg.PriceDisplay, pkg.BillingPeriod, selectedAnnualMonths, false, false, isSelectedEmailServer);
+                                    <option value="@pkg.Slug" selected="@(i == 0 ? "selected" : null)">@optMonthly.OptionLabel</option>
+                                }
+                            </optgroup>
+                            <optgroup label="Yearly Packages">
+                                @foreach (var pkg in standardPkgs)
+                                {
+                                    var optYearly = BuildPackageDisplay(pkg.Name, pkg.PriceDisplay, pkg.BillingPeriod, selectedAnnualMonths, false, true, isSelectedEmailServer);
+                                    <option value="@($"{pkg.Slug}::yearly")">@optYearly.OptionLabel</option>
+                                }
+                            </optgroup>
+                            @foreach (var pkg in customPkgs)
+                            {
+                                <option value="@pkg.Slug">@pkg.Name (@pkg.PriceDisplay)</option>
+                            }
                         }
                     </select>
                     <span asp-validation-for="SelectedPackageSlug" class="text-danger small"></span>

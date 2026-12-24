@@ -64,6 +64,18 @@
     </p>
 </div>
 
+<!-- Monthly / Yearly Billing Toggle (synced with Pricing section) -->
+<div class="ses-billing-toggle-wrap">
+    <div class="ses-billing-toggle" role="group" aria-label="Calculator Billing Cycle">
+        <button type="button" class="ses-billing-btn" data-billing-cycle="monthly" aria-pressed="false">
+            Monthly Billing
+        </button>
+        <button type="button" class="ses-billing-btn active" data-billing-cycle="yearly" aria-pressed="true">
+            <span>Yearly Billing</span>
+        </button>
+    </div>
+</div>
+
 <div class="row justify-content-center">
     <div class="col-lg-10">
         <div class="ses-estimator-card" data-default-service="@activePlatform.Slug" id="ses-calculator-card">
@@ -96,7 +108,7 @@
                     </div>
 
                     <!-- 3. Mailboxes / Server Nodes Slider -->
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <label for="calc-mailboxes-slider" class="fw-bold mb-0">
                                 <i class="bi @(isServerPlatform ? "bi-hdd-rack-fill" : "bi-people-fill") text-info me-2"></i> @(isServerPlatform ? "Dedicated Mail Servers / Nodes" : "Business Mailboxes")
@@ -121,46 +133,17 @@
                             }
                         </div>
                     </div>
-
-                    <!-- 4. Monthly / Yearly Billing Toggle (synced with Pricing section) -->
-                    <div class="mb-1">
-                        <label class="fw-bold mb-1 d-block">
-                            <i class="bi bi-calendar2-check-fill text-info me-2"></i> Billing Cycle
-                        </label>
-                        <div class="btn-group w-100" role="group" aria-label="Calculator Billing Cycle">
-                            <button type="button" class="btn btn-outline-light fw-bold ses-billing-btn" data-billing-cycle="monthly" aria-pressed="false">
-                                Monthly
-                            </button>
-                            <button type="button" class="btn btn-info text-white fw-bold ses-billing-btn active" data-billing-cycle="yearly" aria-pressed="true">
-                                @(isFixedAnnual ? "Yearly (12 Months)" : "Yearly (Save 17% · 2 Months Free)")
-                            </button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Estimated Investment Summary Column -->
                 <div class="col-lg-5">
                     <div class="ses-estimator-summary text-center">
                         <span class="text-uppercase small fw-bold" style="color:#4FD1F0;letter-spacing:0.08em;">Estimated Investment</span>
-                        <div class="my-3" id="calc-price-wrap">
-                            <span class="ses-cur-sym ses-cur-sym-lg fw-bold" style="color:#4FD1F0;" id="calc-currency-symbol">₹</span><span class="display-4 fw-bold text-white" id="calc-total-price">@(isServerPlatform ? "20,000" : "830")</span>
-                            <span class="small" style="color:#E6F0FC;" id="calc-period-label">/ month</span>
+                        <div class="mt-3 mb-4" id="calc-price-wrap">
+                            <span class="ses-cur-sym ses-cur-sym-lg fw-bold" style="color:#4FD1F0;" id="calc-currency-symbol">₹</span><span class="display-4 fw-bold text-white" id="calc-total-price">@(isServerPlatform ? "2,40,000" : "830")</span>
+                            <span class="small" style="color:#E6F0FC;" id="calc-period-label">@(isServerPlatform ? "/ year" : "/ month")</span>
                         </div>
-                        <div class="small fw-semibold mb-2" style="color:#4FD1F0;" id="calc-yearly-total">
-                            @(isServerPlatform ? "Billed ₹2,40,000 / year (Save ₹48,000 — 2 months free)" : "Billed ₹9,900 / year (Save ₹1,980 — 2 months free)")
-                        </div>
-                        <div class="badge ses-calc-plan-badge px-3 py-2 mb-3 mx-auto text-wrap" id="calc-rec-plan">
-                            @activePlatform.Name — @activePlan.Name
-                        </div>
-                        <p class="small mb-2" style="color:#E6F0FC;" id="calc-per-user">
-                            Base rate: @activePlan.PriceDisplay · @(isServerPlatform ? "1 server" : "10 mailboxes") · @activePlan.StorageCapacity
-                        </p>
-                        <p class="small mb-4" style="color:#B9CDE8;">
-                            @(isServerPlatform
-                                ? "Includes dedicated server provisioning, clean IP PTR, SPF/DKIM/DMARC & automated NVMe backups. Excl. 18% GST."
-                                : "Includes custom-domain setup, SPF/DKIM/DMARC DNS guidance and centralised admin control. Excl. 18% GST.")
-                        </p>
-                        <a href="/EmailServiceEnquiry?service=@activePlatform.Slug&package=@activePlan.Slug&mailboxes=@initQty#contact-form" class="btn btn-ses-primary w-100 justify-content-center" id="calc-apply-btn">
+                        <a href="/EmailServiceEnquiry?service=@activePlatform.Slug&package=@activePlan.Slug&mailboxes=@initQty&billing=yearly#contact-form" class="btn btn-ses-primary w-100 justify-content-center" id="calc-apply-btn">
                             Start with This Plan <i class="bi bi-arrow-right"></i>
                         </a>
                     </div>

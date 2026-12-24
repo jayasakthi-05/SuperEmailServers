@@ -40,7 +40,7 @@ public class EmailManagementViewModel
     [Required(ErrorMessage = "Please select your preferred support level.")]
     [MaxLength(60)]
     [Display(Name = "Support Level")]
-    public string SupportLevel { get; set; } = "Business";
+    public string SupportLevel { get; set; } = string.Empty;
 
     [MaxLength(2000)]
     [Display(Name = "Email Environment & Admin Notes")]

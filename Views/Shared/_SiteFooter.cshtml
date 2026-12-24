@@ -1,3 +1,15 @@
+@{
+    var currentController = (ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty).ToLowerInvariant();
+    var currentAction = (ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty).ToLowerInvariant();
+    var plansHref = (currentController, currentAction) switch
+    {
+        ("home", "index") => "#plans",
+        ("emailserver", _) or ("emailservices", _) => "#plans",
+        ("emailmigration", _) => "#migration-pricing",
+        ("emailmanagement", _) => "#support-levels",
+        _ => "/EmailServer#plans"
+    };
+}
 <footer class="ses-footer" role="contentinfo">
     <div class="container">
         <div class="row g-4 justify-content-between">
@@ -52,9 +64,9 @@
                 <h5>Resources</h5>
                 <ul class="ses-footer-links">
                     <li><a asp-controller="EmailServiceEnquiry" asp-action="Index">Support</a></li>
-                    <li><a asp-controller="EmailServiceEnquiry" asp-action="Index">Contact</a></li>
-                    <li><a href="/EmailServer#plans">Plans &amp; Pricing</a></li>
-                    <li><a href="/privacy-policy">Privacy &amp; Policy</a></li>
+                    <li><a asp-controller="EmailServiceEnquiry" asp-action="Index" asp-fragment="contact-form">Contact</a></li>
+                    <li><a href="@plansHref">Plans &amp; Pricing</a></li>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
                 </ul>
             </div>

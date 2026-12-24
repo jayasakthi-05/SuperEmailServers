@@ -37,9 +37,9 @@ public class EmailServiceEnquiryController : Controller
     }
 
     [HttpGet]
-    public IActionResult Index(string? service, string? package, int? mailboxes)
+    public IActionResult Index(string? service, string? package, int? mailboxes, string? billing)
     {
-        var vm = BuildViewModel(service, package, mailboxes);
+        var vm = BuildViewModel(service, package, mailboxes, billing);
 
         if (TempData["EnquirySuccess"] as bool? == true)
         {
@@ -64,13 +64,14 @@ public class EmailServiceEnquiryController : Controller
 
         var isHybrid = trustedService is not null && string.Equals(trustedService.Slug, "hybrid-email", StringComparison.OrdinalIgnoreCase);
 
+        var (cleanPackageSlug, isYearlySelected) = ParsePackageSelection(model.SelectedPackageSlug);
         var trustedPackage = trustedService is not null
-            ? (string.IsNullOrWhiteSpace(model.SelectedPackageSlug)
+            ? (string.IsNullOrWhiteSpace(cleanPackageSlug)
                 ? trustedService.Packages.First()
-                : _catalog.GetPackageBySlug(trustedService.Slug, model.SelectedPackageSlug))
+                : _catalog.GetPackageBySlug(trustedService.Slug, cleanPackageSlug))
             : null;
 
-        if (trustedService is not null && !string.IsNullOrWhiteSpace(model.SelectedPackageSlug) && trustedPackage is null)
+        if (trustedService is not null && !string.IsNullOrWhiteSpace(cleanPackageSlug) && trustedPackage is null)
         {
             ModelState.AddModelError(nameof(model.SelectedPackageSlug), "The selected pricing package is invalid or does not belong to the chosen service.");
         }
@@ -107,6 +108,22 @@ public class EmailServiceEnquiryController : Controller
 
         var selectedPkgName = trustedPackage.Name;
         var verifiedPrice = trustedPackage.PriceDisplay;
+        var isCustomPackage = trustedPackage.PriceDisplay.Contains("Custom", StringComparison.OrdinalIgnoreCase);
+        if (!isHybrid && !isCustomPackage)
+        {
+            var monthlyRate = ParseMonthlyRate(trustedPackage.PriceDisplay);
+            if (isYearlySelected && monthlyRate > 0m)
+            {
+                var annualMonths = trustedService.AnnualBillingMonths > 0 ? trustedService.AnnualBillingMonths : 10;
+                var yearlyTotal = Math.Round(monthlyRate * annualMonths);
+                selectedPkgName = $"{trustedPackage.Name} (Yearly)";
+                verifiedPrice = $"₹{yearlyTotal.ToString("N0", CultureInfo.GetCultureInfo("en-IN"))} / year";
+            }
+            else
+            {
+                selectedPkgName = $"{trustedPackage.Name} (Monthly)";
+            }
+        }
         var existingProvider = "Not Applicable";
         string? otherProvider = null;
         var totalMailboxes = model.MailboxesRequired;
@@ -186,7 +203,8 @@ public class EmailServiceEnquiryController : Controller
             return Redirect($"{model.ReturnUrl}#contact-enquiry");
         }
 
-        return RedirectToAction(nameof(Index), null, new { service = trustedService.Slug, package = trustedPackage.Slug }, "contact-form");
+        var redirectBilling = !isHybrid && !isCustomPackage && isYearlySelected ? "yearly" : "monthly";
+        return RedirectToAction(nameof(Index), null, new { service = trustedService.Slug, package = trustedPackage.Slug, billing = redirectBilling }, "contact-form");
     }
 
     internal static EmailServiceEnquiryViewModel BuildEmbeddedViewModel(
@@ -221,22 +239,42 @@ public class EmailServiceEnquiryController : Controller
         };
     }
 
-    private EmailServiceEnquiryViewModel BuildViewModel(string? serviceSlug, string? packageSlug, int? mailboxes = null)
+    private EmailServiceEnquiryViewModel BuildViewModel(string? serviceSlug, string? packageSlug, int? mailboxes = null, string? billing = null)
     {
+        var hasPreselected = !string.IsNullOrWhiteSpace(serviceSlug) || !string.IsNullOrWhiteSpace(packageSlug);
+        var (cleanPackageSlug, isYearlyFromSlug) = ParsePackageSelection(packageSlug);
         var selectedService = _catalog.GetOfferingBySlug(serviceSlug) ?? _catalog.GetEmailServerOffering();
-        var selectedPackage = _catalog.GetPackageBySlug(selectedService.Slug, packageSlug)
+        var selectedPackage = _catalog.GetPackageBySlug(selectedService.Slug, cleanPackageSlug)
             ?? selectedService.Packages.FirstOrDefault();
+
+        var isCustom = selectedPackage?.PriceDisplay.Contains("Custom", StringComparison.OrdinalIgnoreCase) == true;
+        var isYearly = hasPreselected && !isCustom && (isYearlyFromSlug || string.Equals(billing, "yearly", StringComparison.OrdinalIgnoreCase));
+        var selectedOptionValue = selectedPackage is null
+            ? null
+            : (isYearly ? $"{selectedPackage.Slug}::yearly" : selectedPackage.Slug);
 
         var vm = new EmailServiceEnquiryViewModel
         {
             SelectedServiceSlug = selectedService.Slug,
-            SelectedPackageSlug = selectedPackage?.Slug,
+            SelectedPackageSlug = selectedOptionValue,
             MailboxesRequired = mailboxes is >= 1 and <= 10000 ? mailboxes : 10,
-            HasPreselectedSolution = !string.IsNullOrWhiteSpace(serviceSlug) || !string.IsNullOrWhiteSpace(packageSlug)
+            HasPreselectedSolution = hasPreselected
         };
 
         PopulateReferenceData(vm, selectedService, selectedPackage);
         return vm;
+    }
+
+    private static (string CleanSlug, bool IsYearly) ParsePackageSelection(string? rawValue)
+    {
+        if (string.IsNullOrWhiteSpace(rawValue))
+            return (string.Empty, false);
+
+        const string yearlySuffix = "::yearly";
+        if (rawValue.EndsWith(yearlySuffix, StringComparison.OrdinalIgnoreCase))
+            return (rawValue[..^yearlySuffix.Length], true);
+
+        return (rawValue, false);
     }
 
     private void PopulateReferenceData(
